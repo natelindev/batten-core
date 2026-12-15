@@ -1,0 +1,417 @@
+{
+  "macos.adlib.personalized-ads": {
+    "title": "关闭 Apple 个性化广告",
+    "summary": "阻止 Apple 分析你的账号和使用行为，以在 App Store、News 和股市中投放定向广告。",
+    "tradeoff": "无功能影响。Apple 应用内仍可能展示普通广告，但不再关联个人画像。"
+  },
+  "macos.siri.analytics": {
+    "title": "关闭 Siri 与听写数据分析",
+    "summary": "阻止 macOS 将 Siri 语音录音和听写交互统计上传至 Apple。",
+    "tradeoff": "无功能影响。Siri 和听写功能照常使用。"
+  },
+  "macos.siri.assistant": {
+    "title": "完全停用 Siri 语音助手",
+    "summary": "关闭 Siri 语音与文字助手及其后台查询请求提交。",
+    "tradeoff": "将停用整个 macOS 系统的 Siri 语音和文本唤起功能。"
+  },
+  "macos.apple-intelligence.external": {
+    "title": "阻止 Apple Intelligence 调用外部 AI 扩展",
+    "summary": "禁用 Apple Intelligence 与 Siri 中的第三方云端模型（如 ChatGPT）接力集成。",
+    "tradeoff": "Siri 与写作工具将不再把请求转发给外部云端 AI 服务商。"
+  },
+  "macos.apple-intelligence.writing-tools": {
+    "title": "关闭 Apple Intelligence 写作工具",
+    "summary": "阻止系统写作工具将选中文本发送到 Apple 私有云计算或端侧模型处理。",
+    "tradeoff": "文本右键菜单中将不再提供校对、改写与摘要功能。"
+  },
+  "macos.lookup.suggestions": {
+    "title": "关闭“查询”联网建议",
+    "summary": "阻止 macOS 划词“查询”将你选中的词句发送到 Apple 服务器检索网络释义。",
+    "tradeoff": "查询功能仅使用本地词典与缓存，不再展示实时在线建议。"
+  },
+  "macos.spotlight.feedback": {
+    "title": "关闭聚焦搜索（Spotlight）分析与在线建议",
+    "summary": "阻止聚焦搜索向 Apple 上报搜索词遥测数据并拉取在线建议卡片。",
+    "tradeoff": "本地文件与应用检索不受影响，仅关闭在线 Siri 知识卡片。"
+  },
+  "macos.mail.remote-content": {
+    "title": "阻止 Apple 邮件自动加载远程追踪像素",
+    "summary": "禁止邮件客户端自动加载远程图片，避免泄露你的真实 IP 和邮件阅读时间。",
+    "tradeoff": "含远程图片的邮件需手动点击“加载远程内容”才会显示图片。"
+  },
+  "macos.safari.universal-search": {
+    "title": "关闭 Safari 智能搜索建议",
+    "summary": "阻止 Safari 将地址栏中尚未输完的网址和关键词发送给 Apple 获取聚焦建议。",
+    "tradeoff": "Safari 地址栏仅依据本地书签、历史记录和你选定的搜索引擎补全。"
+  },
+  "macos.safari.suppress-search-suggestions": {
+    "title": "禁用 Safari 搜索引擎实时按键联想",
+    "summary": "阻止 Safari 在你输入网址或搜索词时，将每次按键实时回传给默认搜索引擎。",
+    "tradeoff": "地址栏输入时不再显示来自搜索引擎的实时自动补全。"
+  },
+  "macos.safari.preload-top-hit": {
+    "title": "关闭 Safari 最佳匹配网页后台预加载",
+    "summary": "阻止 Safari 在你尚未按回车前就在后台悄悄加载猜测的网页（避免泄露访问痕迹）。",
+    "tradeoff": "无明显影响，仅在你真正打开网页时开始加载。"
+  },
+  "macos.safari.private-click-measurement": {
+    "title": "关闭 Safari 广告归因测量",
+    "summary": "禁用 Safari 的隐私保护广告测量（PCM）转化上报机制。",
+    "tradeoff": "无功能影响，阻止浏览器发送聚合广告归因回调。"
+  },
+  "macos.safari.do-not-track": {
+    "title": "在 Safari 请求中发送“请勿跟踪”头",
+    "summary": "让 Safari 在对外 HTTP 请求中附带 SendDoNotTrackHTTPHeader 信号。",
+    "tradeoff": "无功能影响。"
+  },
+  "macos.crashreporter.dialog": {
+    "title": "关闭系统崩溃报告上报弹窗",
+    "summary": "阻止应用崩溃时弹出向 Apple 发送崩溃日志和系统状态的提示框。",
+    "tradeoff": "崩溃日志仍会保存在本地“控制台”应用中，仅不再弹出上报对话框。"
+  },
+  "macos.diagnostics.auto-submit": {
+    "title": "关闭 macOS 诊断与用量自动提交",
+    "summary": "关闭 macOS 每日自动向 Apple 上传系统诊断与使用遥测报告的功能。",
+    "tradeoff": "无功能影响。需管理员权限或通过 MDM 描述文件生效。"
+  },
+  "macos.diagnostics.third-party": {
+    "title": "禁止与 App 开发者共享崩溃与用量分析",
+    "summary": "阻止 Apple 将你的崩溃日志与使用诊断转发给第三方 Mac 应用开发者。",
+    "tradeoff": "无功能影响。需管理员权限或通过 MDM 描述文件生效。"
+  },
+  "macos.firewall.enabled": {
+    "title": "开启 macOS 系统应用防火墙",
+    "summary": "确保内置应用防火墙（ALF）处于启用状态，拦截未经允许的外部入站连接。",
+    "tradeoff": "无明显影响。首次运行监听端口的软件时系统会弹窗确认是否放行。"
+  },
+  "macos.firewall.stealth": {
+    "title": "开启防火墙隐身模式（Stealth Mode）",
+    "summary": "在公共 Wi-Fi 下拒绝响应 ICMP ping 探测与未授权端口扫描，降低暴露面。",
+    "tradeoff": "无明显影响。局域网内其他设备将无法 ping 通本机。"
+  },
+  "macos.airdrop.contacts-only": {
+    "title": "限制隔空投送（AirDrop）仅限联系人",
+    "summary": "防止 AirDrop 处于“所有人”开放状态，避免陌生设备追踪或骚扰投放。",
+    "tradeoff": "非联系人无法直接向你投送文件，需要时可临时手动切换。"
+  },
+  "macos.screensaver.require-password": {
+    "title": "睡眠或屏保后立即要求密码解锁",
+    "summary": "将锁屏密码宽限延迟设为 0 秒，合盖或进入屏保后立即锁定系统。",
+    "tradeoff": "无功能影响。"
+  },
+  "macos.bonjour.multicast": {
+    "title": "关闭 Bonjour 局域网多播广播",
+    "summary": "阻止 mDNSResponder 在不可信 Wi-Fi 中向外广播你的主机名和本地服务。",
+    "tradeoff": "会影响局域网内 AirDrop 发现、AirPlay 与 .local 打印机自动发现。"
+  },
+  "macos.cloud.default-save-local": {
+    "title": "文档默认保存到本地磁盘而非 iCloud",
+    "summary": "阻止 Apple 原生应用新建文稿时默认直接存入 iCloud 云盘。",
+    "tradeoff": "无功能影响。保存时仍可随时手动选择 iCloud 云盘。"
+  },
+  "macos.desktopservices.dsstore-network": {
+    "title": "禁止在网络共享卷写入 .DS_Store 元数据",
+    "summary": "阻止访达在 SMB/NFS 网络共享目录中残留包含本地视图元数据的 .DS_Store 文件。",
+    "tradeoff": "无功能影响。"
+  },
+  "browsers.chrome.metrics-reporting": {
+    "title": "关闭 Google Chrome 使用统计与崩溃上报",
+    "summary": "通过 Chrome 官方企业策略关闭自动向 Google 上报使用数据与崩溃转储。",
+    "tradeoff": "无功能影响。浏览与扩展功能完全正常。"
+  },
+  "browsers.chrome.url-keyed-data": {
+    "title": "关闭 Chrome 访问网址匿名数据收集",
+    "summary": "阻止 Chrome 将你访问过的网页 URL 匿名上报给 Google。",
+    "tradeoff": "无功能影响。基础安全浏览保护仍保持开启。"
+  },
+  "browsers.chrome.privacy-sandbox-topics": {
+    "title": "关闭 Chrome Privacy Sandbox 广告兴趣主题",
+    "summary": "禁用 Chrome 内置的广告主题 API，阻止浏览器在本地画像你的浏览兴趣给广告商。",
+    "tradeoff": "无功能影响。"
+  },
+  "browsers.chrome.privacy-sandbox-measurement": {
+    "title": "关闭 Chrome 广告归因测量 API",
+    "summary": "阻止 Chrome 向广告网络发送 Privacy Sandbox 广告转化归因报告。",
+    "tradeoff": "无功能影响。"
+  },
+  "browsers.chrome.search-suggest": {
+    "title": "关闭 Chrome 地址栏搜索联想",
+    "summary": "阻止 Chrome 将地址栏中尚未输完的内容实时发送给搜索引擎。",
+    "tradeoff": "地址栏输入时将不再显示来自搜索引擎的实时补全词。"
+  },
+  "browsers.chrome.feedback-surveys": {
+    "title": "关闭 Chrome 用户反馈与满意度调查",
+    "summary": "禁用 Chrome 内置反馈收集与满意度调查弹窗上报。",
+    "tradeoff": "无功能影响。"
+  },
+  "browsers.edge.diagnostic-data": {
+    "title": "关闭 Microsoft Edge 诊断数据收集",
+    "summary": "通过官方托管策略将 Edge 的诊断遥测级别设为关闭。",
+    "tradeoff": "无功能影响。"
+  },
+  "browsers.edge.metrics-reporting": {
+    "title": "关闭 Microsoft Edge 指标与崩溃上报",
+    "summary": "禁用 Edge 浏览器向微软上传崩溃日志与使用指标。",
+    "tradeoff": "无功能影响。"
+  },
+  "browsers.firefox.telemetry": {
+    "title": "关闭 Firefox 遥测上报",
+    "summary": "启用 Firefox 原生 DisableTelemetry 企业策略，停止向 Mozilla 发送使用遥测。",
+    "tradeoff": "无功能影响。"
+  },
+  "browsers.firefox.studies": {
+    "title": "退出 Firefox Normandy 远程实验研究",
+    "summary": "禁止 Firefox 在后台静默拉取 Mozilla 的 A/B 功能实验与遥测研究。",
+    "tradeoff": "无功能影响。"
+  },
+  "browsers.firefox.pocket": {
+    "title": "关闭 Firefox Pocket 推荐集成",
+    "summary": "移除 Firefox 中的 Pocket 推荐卡片及后台同步请求。",
+    "tradeoff": "无功能影响。"
+  },
+  "browsers.brave.p3a": {
+    "title": "关闭 Brave P3A 产品分析遥测",
+    "summary": "停用 Brave 浏览器的隐私保护产品分析（P3A）后台上报。",
+    "tradeoff": "无功能影响。"
+  },
+  "browsers.arc.metrics": {
+    "title": "关闭 Arc 浏览器更新硬件画像上报",
+    "summary": "阻止 Arc 的 Sparkle 更新器在检查更新时附带本机硬件与系统配置信息。",
+    "tradeoff": "无功能影响。"
+  },
+  "apps.office.diagnostic-data": {
+    "title": "将 Microsoft Office 诊断数据设为零",
+    "summary": "配置 Word、Excel、PowerPoint、Outlook 不再发送可选诊断遥测数据。",
+    "tradeoff": "无功能影响。文档编辑与云同步照常工作。"
+  },
+  "apps.office.send-telemetry": {
+    "title": "关闭 Microsoft Office 遥测管道",
+    "summary": "关闭 macOS 版 Office 的 SendAllTelemetryEnabled 全局遥测开关。",
+    "tradeoff": "无功能影响。"
+  },
+  "apps.office.optional-connected": {
+    "title": "关闭 Office 可选云端内容分析体验",
+    "summary": "阻止 Office 将文档内容发送到微软可选云端分析服务。",
+    "tradeoff": "将禁用设计灵感、在线模板推荐等可选云端辅助功能。"
+  },
+  "apps.office.autoupdate-telemetry": {
+    "title": "关闭 Microsoft AutoUpdate 遥测",
+    "summary": "阻止微软自动更新工具（MAU）在检查更新时上报设备与使用遥测。",
+    "tradeoff": "无功能影响，正常更新检查不受影响。"
+  },
+  "apps.slack.sparkle-profile": {
+    "title": "关闭 Slack 更新硬件画像上报",
+    "summary": "阻止 Slack 客户端在检查更新时附带匿名硬件与系统配置指标。",
+    "tradeoff": "无功能影响。"
+  },
+  "apps.zoom.feedback": {
+    "title": "关闭 Zoom 会后反馈与遥测提示",
+    "summary": "屏蔽 Zoom 会议结束后的满意度调查与使用统计上报。",
+    "tradeoff": "无功能影响。"
+  },
+  "apps.zoom.ai-companion": {
+    "title": "关闭 Zoom AI Companion 自动启动",
+    "summary": "阻止 Zoom 自动开启 AI 会议纪要与对话采集助手。",
+    "tradeoff": "除非主持人手动开启，否则 AI Companion 不会自动启用。"
+  },
+  "apps.iterm2.sparkle-profile": {
+    "title": "关闭 iTerm2 系统配置上报",
+    "summary": "阻止 iTerm2 的 Sparkle 更新器在检查更新时发送硬件配置画像。",
+    "tradeoff": "无功能影响，自动更新照常可用。"
+  },
+  "apps.vlc.sparkle-profile": {
+    "title": "关闭 VLC 系统配置上报",
+    "summary": "阻止 VLC 在检查更新时回传 macOS 系统和硬件元数据。",
+    "tradeoff": "无功能影响。"
+  },
+  "apps.raycast.sparkle-profile": {
+    "title": "关闭 Raycast 更新硬件画像上报",
+    "summary": "阻止 Raycast 更新器在检查更新时附带设备配置指标。",
+    "tradeoff": "无功能影响。"
+  },
+  "apps.obsidian.sparkle-profile": {
+    "title": "关闭 Obsidian 更新硬件画像上报",
+    "summary": "阻止 Obsidian 在 Sparkle 检查更新时发送本机系统配置信息。",
+    "tradeoff": "无功能影响。"
+  },
+  "apps.docker.analytics": {
+    "title": "关闭 Docker Desktop 使用分析",
+    "summary": "在 Docker Desktop 配置中将 analyticsEnabled 设为 false，停止向 Docker 上报用法。",
+    "tradeoff": "无功能影响。"
+  },
+  "apps.figma.sparkle-profile": {
+    "title": "关闭 Figma 更新硬件画像上报",
+    "summary": "阻止 Figma 桌面端更新器在检查更新时回传系统硬件指标。",
+    "tradeoff": "无功能影响。"
+  },
+  "apps.orbstack.telemetry": {
+    "title": "关闭 OrbStack 使用遥测上报",
+    "summary": "阻止 OrbStack 更新检查时发送匿名系统配置画像。",
+    "tradeoff": "无功能影响。"
+  },
+  "apps.parallels.ceip": {
+    "title": "退出 Parallels Desktop 客户体验改善计划",
+    "summary": "关闭 Parallels Desktop 的匿名使用分析与硬件遥测上报。",
+    "tradeoff": "无功能影响。"
+  },
+  "devtools.claude-code.telemetry": {
+    "title": "关闭 Claude Code 遥测统计",
+    "summary": "在 Shell 中导出 DISABLE_TELEMETRY=1，停止 Claude Code 发送 Statsig 使用与运行指标。",
+    "tradeoff": "无功能影响。Claude Code 编程代理能力完全正常。"
+  },
+  "devtools.claude-code.nonessential": {
+    "title": "关闭 Claude Code 非必要后台网络流量",
+    "summary": "导出 CLAUDE_CODE_DISABLE_NONESSENTIAL_TRAFFIC=1，静默自动更新检测、报错与遥测流量。",
+    "tradeoff": "将关闭 CLI 后台自动更新检查与遥测。"
+  },
+  "devtools.claude-code.error-reporting": {
+    "title": "关闭 Claude Code 错误上报",
+    "summary": "导出 DISABLE_ERROR_REPORTING=1，停止 Claude Code 向 Sentry 上传异常堆栈与错误日志。",
+    "tradeoff": "无功能影响。"
+  },
+  "devtools.cursor.telemetry": {
+    "title": "关闭 Cursor 编辑器遥测",
+    "summary": "在 Cursor 用户 settings.json 中将 telemetry.telemetryLevel 设为 \"off\"。",
+    "tradeoff": "无功能影响。你主动调用的 AI 补全与对话照常工作。"
+  },
+  "devtools.vscode.telemetry": {
+    "title": "关闭 Visual Studio Code 遥测",
+    "summary": "在 VS Code 用户配置中将 telemetry.telemetryLevel 设为 \"off\"，停止向微软上报用法与崩溃数据。",
+    "tradeoff": "无功能影响。插件与编辑器功能完全正常。"
+  },
+  "devtools.windsurf.telemetry": {
+    "title": "关闭 Windsurf 编辑器遥测",
+    "summary": "在 Windsurf 用户 settings.json 中将 telemetry.telemetryLevel 设为 \"off\"。",
+    "tradeoff": "无功能影响。"
+  },
+  "devtools.zed.telemetry": {
+    "title": "关闭 Zed 编辑器诊断与指标上报",
+    "summary": "在 ~/.config/zed/settings.json 中关闭 telemetry.metrics 诊断遥测。",
+    "tradeoff": "无功能影响。"
+  },
+  "devtools.huggingface.telemetry": {
+    "title": "关闭 Hugging Face Hub 遥测",
+    "summary": "导出 HF_HUB_DISABLE_TELEMETRY=1，阻止 transformers / diffusers / huggingface_hub 上报下载统计。",
+    "tradeoff": "无功能影响。"
+  },
+  "devtools.langchain.telemetry": {
+    "title": "关闭 LangChain / Chroma 匿名遥测",
+    "summary": "导出 ANONYMIZED_TELEMETRY=False，静默 Chroma、LangChain 等 Python AI SDK 的匿名遥测。",
+    "tradeoff": "无功能影响。"
+  },
+  "devtools.homebrew.analytics": {
+    "title": "退出 Homebrew 匿名分析",
+    "summary": "在 Shell 配置中导出 HOMEBREW_NO_ANALYTICS=1，停止 Homebrew 上报安装配方和报错统计。",
+    "tradeoff": "无功能影响，新开终端会话生效。"
+  },
+  "devtools.global.do-not-track": {
+    "title": "设置全局命令行 DO_NOT_TRACK=1",
+    "summary": "导出 consoledonottrack.com 标准环境变量，让数十款现代 CLI 工具自动尊重隐私拒绝追踪。",
+    "tradeoff": "无功能影响。"
+  },
+  "devtools.go.telemetry": {
+    "title": "关闭 Go 工具链遥测",
+    "summary": "导出 GOTELEMETRY=off，退出 Go 编译器与 gopls 的遥测统计收集。",
+    "tradeoff": "无功能影响。"
+  },
+  "devtools.nextjs.telemetry": {
+    "title": "关闭 Next.js CLI 遥测",
+    "summary": "导出 NEXT_TELEMETRY_DISABLED=1，阻止 Next.js 向 Vercel 上报构建与使用统计。",
+    "tradeoff": "无功能影响。"
+  },
+  "devtools.nuxt.telemetry": {
+    "title": "关闭 Nuxt CLI 遥测",
+    "summary": "导出 NUXT_TELEMETRY_DISABLED=1，停止 Nuxt 收集匿名框架遥测。",
+    "tradeoff": "无功能影响。"
+  },
+  "devtools.astro.telemetry": {
+    "title": "关闭 Astro CLI 遥测",
+    "summary": "导出 ASTRO_TELEMETRY_DISABLED=1，静默 Astro 框架匿名遥测。",
+    "tradeoff": "无功能影响。"
+  },
+  "devtools.turbo.telemetry": {
+    "title": "关闭 Turborepo 遥测",
+    "summary": "导出 TURBO_TELEMETRY_DISABLED=1，阻止 Turborepo 上报构建调用记录。",
+    "tradeoff": "无功能影响。"
+  },
+  "devtools.prisma.telemetry": {
+    "title": "关闭 Prisma & HashiCorp Checkpoint 遥测",
+    "summary": "导出 CHECKPOINT_DISABLE=1，静默 Prisma CLI 与 Terraform/HashiCorp Checkpoint 版本遥测。",
+    "tradeoff": "无功能影响。"
+  },
+  "devtools.storybook.telemetry": {
+    "title": "关闭 Storybook 遥测",
+    "summary": "导出 STORYBOOK_DISABLE_TELEMETRY=1，阻止 Storybook 发送匿名使用统计。",
+    "tradeoff": "无功能影响。"
+  },
+  "devtools.wrangler.telemetry": {
+    "title": "关闭 Cloudflare Wrangler 遥测",
+    "summary": "导出 WRANGLER_SEND_METRICS=false，退出 Cloudflare Workers CLI 指标收集。",
+    "tradeoff": "无功能影响。"
+  },
+  "devtools.stripe.telemetry": {
+    "title": "关闭 Stripe CLI 遥测",
+    "summary": "导出 STRIPE_CLI_TELEMETRY_OPTOUT=1，停止 Stripe CLI 上报命令调用统计。",
+    "tradeoff": "无功能影响。"
+  },
+  "devtools.aws.sam-telemetry": {
+    "title": "关闭 AWS SAM CLI 遥测",
+    "summary": "导出 SAM_CLI_TELEMETRY=0，阻止 AWS SAM CLI 向 Amazon 上报调用数据。",
+    "tradeoff": "无功能影响。"
+  },
+  "devtools.azure.cli-telemetry": {
+    "title": "关闭 Azure CLI 遥测",
+    "summary": "导出 AZURE_CORE_COLLECT_TELEMETRY=false，停止 Azure CLI 向微软发送使用分析。",
+    "tradeoff": "无功能影响。"
+  },
+  "devtools.dotnet.telemetry": {
+    "title": "关闭 .NET CLI 遥测",
+    "summary": "导出 DOTNET_CLI_TELEMETRY_OPTOUT=1，阻止 .NET SDK 向微软上传使用遥测。",
+    "tradeoff": "无功能影响。"
+  },
+  "devtools.pulumi.telemetry": {
+    "title": "关闭 Pulumi CLI 更新与遥测检查",
+    "summary": "导出 PULUMI_SKIP_UPDATE_CHECK=true，静默 Pulumi 的联网检查请求。",
+    "tradeoff": "无功能影响。"
+  },
+  "devtools.angular.telemetry": {
+    "title": "关闭 Angular CLI 分析",
+    "summary": "导出 NG_CLI_ANALYTICS=false，阻止 Angular CLI 向 Google 上报命令统计。",
+    "tradeoff": "无功能影响。"
+  },
+  "devtools.gatsby.telemetry": {
+    "title": "关闭 Gatsby CLI 遥测",
+    "summary": "导出 GATSBY_TELEMETRY_DISABLED=1，退出 Gatsby 匿名构建统计。",
+    "tradeoff": "无功能影响。"
+  },
+  "background.adobe.genuine-service": {
+    "title": "禁用 Adobe Genuine Service 后台代理",
+    "summary": "停用 Adobe 持续常驻的许可证校验与遥测后台 LaunchAgents。",
+    "tradeoff": "停止 Adobe Genuine Service 后台轮询，Adobe 应用正常可用。"
+  },
+  "background.adobe.ccxprocess": {
+    "title": "禁用 Adobe Creative Cloud 后台常驻进程",
+    "summary": "停用关闭 Adobe 软件后仍在后台常驻运行的 CCXProcess 辅助进程。",
+    "tradeoff": "仅在你手动打开 Creative Cloud 时同步和检查更新。"
+  },
+  "background.google.keystone": {
+    "title": "禁用 Google Keystone 后台静默更新器",
+    "summary": "停用 Google 定时唤醒的 Keystone / GoogleUpdater 后台 LaunchAgents。",
+    "tradeoff": "Chrome 等应用仅在打开时检查更新，不再在后台周期性唤醒。"
+  },
+  "background.microsoft.autoupdate": {
+    "title": "禁用 Microsoft AutoUpdate 后台代理",
+    "summary": "停用微软自动更新器的后台常驻 LaunchAgent 守护进程。",
+    "tradeoff": "Office 不再在后台自动检查更新，需要时可手动打开 Microsoft AutoUpdate。"
+  },
+  "background.onedrive.updater": {
+    "title": "禁用 Microsoft OneDrive 独立后台更新器",
+    "summary": "停用 OneDrive 的常驻后台 StandaloneUpdater LaunchAgent。",
+    "tradeoff": "OneDrive 仅在手动打开或通过 App Store 时更新。"
+  },
+  "background.spotify.webhelper": {
+    "title": "禁用 Spotify 开机后台自启代理",
+    "summary": "停用 Spotify 随系统登录静默拉起的后台 LaunchAgent。",
+    "tradeoff": "Spotify 仅在你手动打开时启动。"
+  }
+}

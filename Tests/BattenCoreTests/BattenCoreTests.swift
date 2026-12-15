@@ -228,4 +228,12 @@ struct BattenCoreTests {
         #expect(NetworkTelemetryScanner.matchTelemetryProvider(host: "o123.ingest.sentry.io") == "Sentry Error Tracking")
         #expect(NetworkTelemetryScanner.matchTelemetryProvider(host: "github.com") == nil)
     }
+
+    @Test("Simplified Chinese localization pack covers 100% of bundled rules")
+    func testChineseLocalizationCompleteness() throws {
+        let catalog = try RuleCatalog.loadBundled()
+        let zhPack = RuleLocalizationPack.loadBundled(localeCode: "zh-Hans")
+        let missing = catalog.rules.map(\.id).filter { zhPack.entries[$0] == nil }
+        #expect(missing.isEmpty, "Missing zh-Hans translations for: \(missing.joined(separator: ", "))")
+    }
 }
