@@ -64,6 +64,24 @@ struct BattenCLI {
                     print("\nMDM Payload Preview:\n\(mdm)")
                 }
 
+            case "radar":
+                let report = BackgroundRadarScanner().scan()
+                print("Batten Background Radar — \(report.items.count) items (\(report.runningCount) running, \(report.orphanedCount) orphaned, \(report.telemetryCount) updater/telemetry, \(report.disabledCount) disabled)\n")
+                for item in report.items.prefix(40) {
+                    let status = item.isOrphaned ? "ORPHAN" : (item.isDisabled ? "OFF   " : (item.isRunning ? "RUN   " : "IDLE  "))
+                    print("  [\(status)] \(item.vendor.padding(toLength: 12, withPad: " ", startingAt: 0)) \(item.label) (\(item.scope.displayName))")
+                }
+
+            case "traces":
+                let report = PrivacyTracesScanner().scan()
+                let q = report.quarantine
+                print("Batten Privacy Traces")
+                print("  QuarantineEventsV2: \(q.accessible ? "\(q.totalCount) hidden download records" : "unreadable")")
+                for bucket in report.buckets {
+                    let mb = String(format: "%.1f MB", Double(bucket.totalBytes) / 1_048_576.0)
+                    print("  \(bucket.title): \(bucket.fileCount) files (\(mb))")
+                }
+
             case "--help", "-h", "help":
                 printUsage()
 

@@ -15,10 +15,10 @@ public enum RuleCategory: String, Codable, CaseIterable, Sendable, Identifiable 
 
     public var displayName: String {
         switch self {
-        case .macos: return "macOS System"
+        case .macos: return "macOS & Security"
         case .browsers: return "Browsers"
         case .apps: return "Apps & Suites"
-        case .devtools: return "Developer Tools"
+        case .devtools: return "AI & Dev Tools"
         case .background: return "Background Items"
         }
     }

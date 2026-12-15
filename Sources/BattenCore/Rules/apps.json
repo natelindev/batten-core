@@ -54,6 +54,32 @@
     }
   },
   {
+    "id": "apps.office.optional-connected",
+    "title": "Disable Office Optional Connected Experiences",
+    "category": "apps",
+    "risk": "moderate",
+    "summary": "Blocks Microsoft Office from sending document content to optional cloud analysis services.",
+    "tradeoff": "Disables optional cloud features like Designer and online template suggestions.",
+    "requiresAdmin": false,
+    "supportsMDM": true,
+    "detectApp": {
+      "appPaths": [
+        "/Applications/Microsoft Word.app",
+        "/Applications/Microsoft Excel.app",
+        "/Applications/Microsoft PowerPoint.app"
+      ]
+    },
+    "spec": {
+      "type": "defaults",
+      "domain": "com.microsoft.office",
+      "key": "OfficeExperiencesAnalyzingContentPreference",
+      "valueType": "bool",
+      "hardenedValue": false,
+      "defaultWhenUnset": true,
+      "mdmDomain": "com.microsoft.office"
+    }
+  },
+  {
     "id": "apps.office.autoupdate-telemetry",
     "title": "Disable Microsoft AutoUpdate Telemetry",
     "category": "apps",
@@ -76,6 +102,27 @@
     }
   },
   {
+    "id": "apps.slack.sparkle-profile",
+    "title": "Disable Slack System Profile Reporting",
+    "category": "apps",
+    "risk": "safe",
+    "summary": "Stops Slack's macOS updater from attaching anonymous hardware and OS profile metrics during update checks.",
+    "tradeoff": "None.",
+    "requiresAdmin": false,
+    "supportsMDM": false,
+    "detectApp": {
+      "appPaths": ["/Applications/Slack.app", "~/Applications/Slack.app"]
+    },
+    "spec": {
+      "type": "defaults",
+      "domain": "com.tinyspeck.slackmacgap",
+      "key": "SUEnableSystemProfile",
+      "valueType": "bool",
+      "hardenedValue": false,
+      "defaultWhenUnset": true
+    }
+  },
+  {
     "id": "apps.zoom.feedback",
     "title": "Disable Zoom Feedback & Telemetry Prompts",
     "category": "apps",
@@ -94,6 +141,28 @@
       "valueType": "bool",
       "hardenedValue": true,
       "defaultWhenUnset": false,
+      "mdmDomain": "us.zoom.config"
+    }
+  },
+  {
+    "id": "apps.zoom.ai-companion",
+    "title": "Disable Zoom AI Companion Auto-Start",
+    "category": "apps",
+    "risk": "moderate",
+    "summary": "Prevents Zoom from automatically activating AI Companion meeting summary recording.",
+    "tradeoff": "AI Companion will not start automatically unless explicitly enabled by host.",
+    "requiresAdmin": false,
+    "supportsMDM": true,
+    "detectApp": {
+      "appPaths": ["/Applications/zoom.us.app", "~/Applications/zoom.us.app"]
+    },
+    "spec": {
+      "type": "defaults",
+      "domain": "us.zoom.config",
+      "key": "EnableAICompanion",
+      "valueType": "bool",
+      "hardenedValue": false,
+      "defaultWhenUnset": true,
       "mdmDomain": "us.zoom.config"
     }
   },
@@ -134,6 +203,136 @@
       "type": "defaults",
       "domain": "org.videolan.vlc",
       "key": "SUEnableSystemProfile",
+      "valueType": "bool",
+      "hardenedValue": false,
+      "defaultWhenUnset": true
+    }
+  },
+  {
+    "id": "apps.raycast.sparkle-profile",
+    "title": "Disable Raycast System Profile Reporting",
+    "category": "apps",
+    "risk": "safe",
+    "summary": "Stops Raycast's updater from sending hardware profile metrics when checking for app updates.",
+    "tradeoff": "None.",
+    "requiresAdmin": false,
+    "supportsMDM": false,
+    "detectApp": {
+      "appPaths": ["/Applications/Raycast.app", "~/Applications/Raycast.app"]
+    },
+    "spec": {
+      "type": "defaults",
+      "domain": "com.raycast.macos",
+      "key": "SUEnableSystemProfile",
+      "valueType": "bool",
+      "hardenedValue": false,
+      "defaultWhenUnset": true
+    }
+  },
+  {
+    "id": "apps.obsidian.sparkle-profile",
+    "title": "Disable Obsidian Update System Profile",
+    "category": "apps",
+    "risk": "safe",
+    "summary": "Prevents Obsidian from sending macOS hardware profile info during Sparkle update checks.",
+    "tradeoff": "None.",
+    "requiresAdmin": false,
+    "supportsMDM": false,
+    "detectApp": {
+      "appPaths": ["/Applications/Obsidian.app", "~/Applications/Obsidian.app"]
+    },
+    "spec": {
+      "type": "defaults",
+      "domain": "md.obsidian",
+      "key": "SUEnableSystemProfile",
+      "valueType": "bool",
+      "hardenedValue": false,
+      "defaultWhenUnset": true
+    }
+  },
+  {
+    "id": "apps.docker.analytics",
+    "title": "Disable Docker Desktop Analytics",
+    "category": "apps",
+    "risk": "safe",
+    "summary": "Sets analyticsEnabled to false in Docker Desktop settings to stop usage telemetry to Docker Inc.",
+    "tradeoff": "None.",
+    "requiresAdmin": false,
+    "supportsMDM": false,
+    "detectApp": {
+      "appPaths": ["/Applications/Docker.app"],
+      "configPaths": ["~/Library/Group Containers/group.com.docker/settings.json", "~/Library/Group Containers/group.com.docker/settings-store.json"]
+    },
+    "spec": {
+      "type": "jsonConfig",
+      "filePaths": [
+        "~/Library/Group Containers/group.com.docker/settings-store.json",
+        "~/Library/Group Containers/group.com.docker/settings.json"
+      ],
+      "keyPath": ["analyticsEnabled"],
+      "hardenedValue": false,
+      "defaultWhenUnset": true,
+      "flatKey": true
+    }
+  },
+  {
+    "id": "apps.figma.sparkle-profile",
+    "title": "Disable Figma System Profile Reporting",
+    "category": "apps",
+    "risk": "safe",
+    "summary": "Stops Figma Desktop's updater from sharing macOS hardware profile metrics on update checks.",
+    "tradeoff": "None.",
+    "requiresAdmin": false,
+    "supportsMDM": false,
+    "detectApp": {
+      "appPaths": ["/Applications/Figma.app", "~/Applications/Figma.app"]
+    },
+    "spec": {
+      "type": "defaults",
+      "domain": "com.figma.Desktop",
+      "key": "SUEnableSystemProfile",
+      "valueType": "bool",
+      "hardenedValue": false,
+      "defaultWhenUnset": true
+    }
+  },
+  {
+    "id": "apps.orbstack.telemetry",
+    "title": "Disable OrbStack Usage Telemetry",
+    "category": "apps",
+    "risk": "safe",
+    "summary": "Prevents OrbStack from sending anonymous usage profile data on updates.",
+    "tradeoff": "None.",
+    "requiresAdmin": false,
+    "supportsMDM": false,
+    "detectApp": {
+      "appPaths": ["/Applications/OrbStack.app", "~/Applications/OrbStack.app"]
+    },
+    "spec": {
+      "type": "defaults",
+      "domain": "dev.kdrag0n.MacVirt",
+      "key": "SUEnableSystemProfile",
+      "valueType": "bool",
+      "hardenedValue": false,
+      "defaultWhenUnset": true
+    }
+  },
+  {
+    "id": "apps.parallels.ceip",
+    "title": "Disable Parallels Desktop Customer Experience Program",
+    "category": "apps",
+    "risk": "safe",
+    "summary": "Opts out of Parallels Desktop anonymous usage analytics and hardware telemetry.",
+    "tradeoff": "None.",
+    "requiresAdmin": false,
+    "supportsMDM": false,
+    "detectApp": {
+      "appPaths": ["/Applications/Parallels Desktop.app"]
+    },
+    "spec": {
+      "type": "defaults",
+      "domain": "com.parallels.Parallels Desktop",
+      "key": "Application preferences.CEIP",
       "valueType": "bool",
       "hardenedValue": false,
       "defaultWhenUnset": true

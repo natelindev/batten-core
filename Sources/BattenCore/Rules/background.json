@@ -102,5 +102,49 @@
       ],
       "scope": "user"
     }
+  },
+  {
+    "id": "background.onedrive.updater",
+    "title": "Disable Microsoft OneDrive Standalone Updater",
+    "category": "background",
+    "risk": "moderate",
+    "summary": "Disables OneDrive's persistent background StandaloneUpdater LaunchAgent.",
+    "tradeoff": "OneDrive updates only when opened or via App Store.",
+    "requiresAdmin": false,
+    "supportsMDM": false,
+    "detectApp": {
+      "configPaths": [
+        "/Library/LaunchAgents/com.microsoft.OneDriveStandaloneUpdater.plist",
+        "~/Library/LaunchAgents/com.microsoft.OneDriveStandaloneUpdater.plist"
+      ]
+    },
+    "spec": {
+      "type": "launchAgent",
+      "labels": ["com.microsoft.OneDriveStandaloneUpdater"],
+      "plistPaths": [
+        "/Library/LaunchAgents/com.microsoft.OneDriveStandaloneUpdater.plist",
+        "~/Library/LaunchAgents/com.microsoft.OneDriveStandaloneUpdater.plist"
+      ],
+      "scope": "user"
+    }
+  },
+  {
+    "id": "background.spotify.webhelper",
+    "title": "Disable Spotify Background Launcher",
+    "category": "background",
+    "risk": "safe",
+    "summary": "Disables Spotify's persistent background login LaunchAgent.",
+    "tradeoff": "Spotify launches only when you open it manually.",
+    "requiresAdmin": false,
+    "supportsMDM": false,
+    "detectApp": {
+      "configPaths": ["~/Library/LaunchAgents/com.spotify.webhelper.plist"]
+    },
+    "spec": {
+      "type": "launchAgent",
+      "labels": ["com.spotify.webhelper"],
+      "plistPaths": ["~/Library/LaunchAgents/com.spotify.webhelper.plist"],
+      "scope": "user"
+    }
   }
 ]

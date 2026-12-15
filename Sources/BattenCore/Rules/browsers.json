@@ -46,6 +46,52 @@
     }
   },
   {
+    "id": "browsers.chrome.privacy-sandbox-topics",
+    "title": "Disable Chrome Privacy Sandbox Ad Topics",
+    "category": "browsers",
+    "risk": "safe",
+    "summary": "Disables Chrome's built-in Privacy Sandbox Ad Topics API that profiles browsing interests locally for advertisers.",
+    "tradeoff": "None.",
+    "requiresAdmin": false,
+    "supportsMDM": true,
+    "detectApp": {
+      "appPaths": ["/Applications/Google Chrome.app", "~/Applications/Google Chrome.app"],
+      "bundleIds": ["com.google.Chrome"]
+    },
+    "spec": {
+      "type": "defaults",
+      "domain": "com.google.Chrome",
+      "key": "PrivacySandboxAdTopicsEnabled",
+      "valueType": "bool",
+      "hardenedValue": false,
+      "defaultWhenUnset": true,
+      "mdmDomain": "com.google.Chrome"
+    }
+  },
+  {
+    "id": "browsers.chrome.privacy-sandbox-measurement",
+    "title": "Disable Chrome Ad Measurement API",
+    "category": "browsers",
+    "risk": "safe",
+    "summary": "Blocks Chrome from sending Privacy Sandbox ad attribution measurement reports to ad networks.",
+    "tradeoff": "None.",
+    "requiresAdmin": false,
+    "supportsMDM": true,
+    "detectApp": {
+      "appPaths": ["/Applications/Google Chrome.app", "~/Applications/Google Chrome.app"],
+      "bundleIds": ["com.google.Chrome"]
+    },
+    "spec": {
+      "type": "defaults",
+      "domain": "com.google.Chrome",
+      "key": "PrivacySandboxAdMeasurementEnabled",
+      "valueType": "bool",
+      "hardenedValue": false,
+      "defaultWhenUnset": true,
+      "mdmDomain": "com.google.Chrome"
+    }
+  },
+  {
     "id": "browsers.chrome.search-suggest",
     "title": "Disable Chrome Address Bar Search Suggestions",
     "category": "browsers",
@@ -62,6 +108,29 @@
       "type": "defaults",
       "domain": "com.google.Chrome",
       "key": "SearchSuggestEnabled",
+      "valueType": "bool",
+      "hardenedValue": false,
+      "defaultWhenUnset": true,
+      "mdmDomain": "com.google.Chrome"
+    }
+  },
+  {
+    "id": "browsers.chrome.feedback-surveys",
+    "title": "Disable Chrome User Feedback & Surveys",
+    "category": "browsers",
+    "risk": "safe",
+    "summary": "Disables Chrome's built-in feedback reporting and Happiness Tracking Surveys.",
+    "tradeoff": "None.",
+    "requiresAdmin": false,
+    "supportsMDM": true,
+    "detectApp": {
+      "appPaths": ["/Applications/Google Chrome.app", "~/Applications/Google Chrome.app"],
+      "bundleIds": ["com.google.Chrome"]
+    },
+    "spec": {
+      "type": "defaults",
+      "domain": "com.google.Chrome",
+      "key": "FeedbackSurveysEnabled",
       "valueType": "bool",
       "hardenedValue": false,
       "defaultWhenUnset": true,
@@ -138,6 +207,52 @@
     }
   },
   {
+    "id": "browsers.firefox.studies",
+    "title": "Disable Firefox Normandy Studies",
+    "category": "browsers",
+    "risk": "safe",
+    "summary": "Opt out of Mozilla's remote A/B feature experiments and telemetry studies in Firefox.",
+    "tradeoff": "None.",
+    "requiresAdmin": false,
+    "supportsMDM": true,
+    "detectApp": {
+      "appPaths": ["/Applications/Firefox.app", "~/Applications/Firefox.app"],
+      "bundleIds": ["org.mozilla.firefox"]
+    },
+    "spec": {
+      "type": "defaults",
+      "domain": "org.mozilla.firefox",
+      "key": "DisableFirefoxStudies",
+      "valueType": "bool",
+      "hardenedValue": true,
+      "defaultWhenUnset": false,
+      "mdmDomain": "org.mozilla.firefox"
+    }
+  },
+  {
+    "id": "browsers.firefox.pocket",
+    "title": "Disable Firefox Pocket Integration",
+    "category": "browsers",
+    "risk": "safe",
+    "summary": "Removes Pocket recommendations and background syncing pings from Firefox.",
+    "tradeoff": "None.",
+    "requiresAdmin": false,
+    "supportsMDM": true,
+    "detectApp": {
+      "appPaths": ["/Applications/Firefox.app", "~/Applications/Firefox.app"],
+      "bundleIds": ["org.mozilla.firefox"]
+    },
+    "spec": {
+      "type": "defaults",
+      "domain": "org.mozilla.firefox",
+      "key": "DisablePocket",
+      "valueType": "bool",
+      "hardenedValue": true,
+      "defaultWhenUnset": false,
+      "mdmDomain": "org.mozilla.firefox"
+    }
+  },
+  {
     "id": "browsers.brave.p3a",
     "title": "Disable Brave P3A Telemetry",
     "category": "browsers",
@@ -158,6 +273,27 @@
       "hardenedValue": false,
       "defaultWhenUnset": true,
       "mdmDomain": "com.brave.Browser"
+    }
+  },
+  {
+    "id": "browsers.arc.metrics",
+    "title": "Disable Arc Browser System Profile Reporting",
+    "category": "browsers",
+    "risk": "safe",
+    "summary": "Stops Arc's Sparkle updater from attaching system hardware profile metrics on update checks.",
+    "tradeoff": "None.",
+    "requiresAdmin": false,
+    "supportsMDM": false,
+    "detectApp": {
+      "appPaths": ["/Applications/Arc.app", "~/Applications/Arc.app"]
+    },
+    "spec": {
+      "type": "defaults",
+      "domain": "company.thebrowser.Browser",
+      "key": "SUEnableSystemProfile",
+      "valueType": "bool",
+      "hardenedValue": false,
+      "defaultWhenUnset": true
     }
   }
 ]

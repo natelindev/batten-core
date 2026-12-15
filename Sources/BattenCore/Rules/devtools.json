@@ -1,45 +1,65 @@
 [
   {
-    "id": "devtools.homebrew.analytics",
-    "title": "Opt Out of Homebrew Analytics",
+    "id": "devtools.claude-code.telemetry",
+    "title": "Disable Claude Code Telemetry",
     "category": "devtools",
     "risk": "safe",
-    "summary": "Exports HOMEBREW_NO_ANALYTICS=1 in your shell profile so Homebrew stops reporting formula installs and errors.",
-    "tradeoff": "None. Takes effect in new shell sessions.",
+    "summary": "Exports DISABLE_TELEMETRY=1 so Claude Code stops sending Statsig usage and operational metrics.",
+    "tradeoff": "None. Claude Code agent functionality is unaffected.",
     "requiresAdmin": false,
     "supportsMDM": false,
     "detectApp": {
-      "binaries": ["brew"],
-      "configPaths": ["/opt/homebrew/bin/brew", "/usr/local/bin/brew"]
+      "binaries": ["claude"],
+      "configPaths": ["~/.claude"]
     },
     "spec": {
       "type": "shellEnv",
-      "variable": "HOMEBREW_NO_ANALYTICS",
+      "variable": "DISABLE_TELEMETRY",
       "hardenedValue": "1",
       "acceptedHardenedValues": ["1", "true", "TRUE"],
       "defaultWhenUnset": "0"
     }
   },
   {
-    "id": "devtools.vscode.telemetry",
-    "title": "Disable Visual Studio Code Telemetry",
+    "id": "devtools.claude-code.nonessential",
+    "title": "Disable Claude Code Non-Essential Traffic",
     "category": "devtools",
     "risk": "safe",
-    "summary": "Sets telemetry.telemetryLevel to \"off\" in VS Code user settings to stop usage and crash telemetry to Microsoft.",
-    "tradeoff": "None. Extensions and editor features work normally.",
+    "summary": "Exports CLAUDE_CODE_DISABLE_NONESSENTIAL_TRAFFIC=1 to silence auto-updater pings, error reporting, and telemetry.",
+    "tradeoff": "Disables automatic background CLI update checks and telemetry.",
     "requiresAdmin": false,
     "supportsMDM": false,
     "detectApp": {
-      "appPaths": ["/Applications/Visual Studio Code.app", "~/Applications/Visual Studio Code.app"],
-      "configPaths": ["~/Library/Application Support/Code/User"]
+      "binaries": ["claude"],
+      "configPaths": ["~/.claude"]
     },
     "spec": {
-      "type": "jsonConfig",
-      "filePaths": ["~/Library/Application Support/Code/User/settings.json"],
-      "keyPath": ["telemetry.telemetryLevel"],
-      "hardenedValue": "off",
-      "defaultWhenUnset": "all",
-      "flatKey": true
+      "type": "shellEnv",
+      "variable": "CLAUDE_CODE_DISABLE_NONESSENTIAL_TRAFFIC",
+      "hardenedValue": "1",
+      "acceptedHardenedValues": ["1", "true", "TRUE"],
+      "defaultWhenUnset": "0"
+    }
+  },
+  {
+    "id": "devtools.claude-code.error-reporting",
+    "title": "Disable Claude Code Error Reporting",
+    "category": "devtools",
+    "risk": "safe",
+    "summary": "Exports DISABLE_ERROR_REPORTING=1 to stop Sentry crash and error payload uploads from Claude Code.",
+    "tradeoff": "None.",
+    "requiresAdmin": false,
+    "supportsMDM": false,
+    "detectApp": {
+      "binaries": ["claude"],
+      "configPaths": ["~/.claude"]
+    },
+    "spec": {
+      "type": "shellEnv",
+      "variable": "DISABLE_ERROR_REPORTING",
+      "hardenedValue": "1",
+      "acceptedHardenedValues": ["1", "true", "TRUE"],
+      "defaultWhenUnset": "0"
     }
   },
   {
@@ -65,6 +85,127 @@
     }
   },
   {
+    "id": "devtools.vscode.telemetry",
+    "title": "Disable Visual Studio Code Telemetry",
+    "category": "devtools",
+    "risk": "safe",
+    "summary": "Sets telemetry.telemetryLevel to \"off\" in VS Code user settings to stop usage and crash telemetry to Microsoft.",
+    "tradeoff": "None. Extensions and editor features work normally.",
+    "requiresAdmin": false,
+    "supportsMDM": false,
+    "detectApp": {
+      "appPaths": ["/Applications/Visual Studio Code.app", "~/Applications/Visual Studio Code.app"],
+      "configPaths": ["~/Library/Application Support/Code/User"]
+    },
+    "spec": {
+      "type": "jsonConfig",
+      "filePaths": ["~/Library/Application Support/Code/User/settings.json"],
+      "keyPath": ["telemetry.telemetryLevel"],
+      "hardenedValue": "off",
+      "defaultWhenUnset": "all",
+      "flatKey": true
+    }
+  },
+  {
+    "id": "devtools.windsurf.telemetry",
+    "title": "Disable Windsurf Editor Telemetry",
+    "category": "devtools",
+    "risk": "safe",
+    "summary": "Sets telemetry.telemetryLevel to \"off\" in Windsurf user settings.",
+    "tradeoff": "None.",
+    "requiresAdmin": false,
+    "supportsMDM": false,
+    "detectApp": {
+      "appPaths": ["/Applications/Windsurf.app", "~/Applications/Windsurf.app"],
+      "configPaths": ["~/Library/Application Support/Windsurf/User"]
+    },
+    "spec": {
+      "type": "jsonConfig",
+      "filePaths": ["~/Library/Application Support/Windsurf/User/settings.json"],
+      "keyPath": ["telemetry.telemetryLevel"],
+      "hardenedValue": "off",
+      "defaultWhenUnset": "all",
+      "flatKey": true
+    }
+  },
+  {
+    "id": "devtools.zed.telemetry",
+    "title": "Disable Zed Editor Diagnostics & Metrics",
+    "category": "devtools",
+    "risk": "safe",
+    "summary": "Disables Zed editor diagnostic telemetry in ~/.config/zed/settings.json.",
+    "tradeoff": "None.",
+    "requiresAdmin": false,
+    "supportsMDM": false,
+    "detectApp": {
+      "appPaths": ["/Applications/Zed.app", "~/Applications/Zed.app"],
+      "configPaths": ["~/.config/zed"]
+    },
+    "spec": {
+      "type": "jsonConfig",
+      "filePaths": ["~/.config/zed/settings.json"],
+      "keyPath": ["telemetry", "metrics"],
+      "hardenedValue": false,
+      "defaultWhenUnset": true,
+      "flatKey": false
+    }
+  },
+  {
+    "id": "devtools.huggingface.telemetry",
+    "title": "Disable Hugging Face Hub Telemetry",
+    "category": "devtools",
+    "risk": "safe",
+    "summary": "Exports HF_HUB_DISABLE_TELEMETRY=1 so transformers, diffusers, and huggingface_hub stop reporting downloads.",
+    "tradeoff": "None.",
+    "requiresAdmin": false,
+    "supportsMDM": false,
+    "spec": {
+      "type": "shellEnv",
+      "variable": "HF_HUB_DISABLE_TELEMETRY",
+      "hardenedValue": "1",
+      "acceptedHardenedValues": ["1", "true", "TRUE"],
+      "defaultWhenUnset": "0"
+    }
+  },
+  {
+    "id": "devtools.langchain.telemetry",
+    "title": "Disable LangChain & LangSmith Tracing",
+    "category": "devtools",
+    "risk": "safe",
+    "summary": "Exports ANONYMIZED_TELEMETRY=False to silence anonymized telemetry in Chroma, LangChain, and Python AI SDKs.",
+    "tradeoff": "None.",
+    "requiresAdmin": false,
+    "supportsMDM": false,
+    "spec": {
+      "type": "shellEnv",
+      "variable": "ANONYMIZED_TELEMETRY",
+      "hardenedValue": "False",
+      "acceptedHardenedValues": ["False", "false", "0"],
+      "defaultWhenUnset": "True"
+    }
+  },
+  {
+    "id": "devtools.homebrew.analytics",
+    "title": "Opt Out of Homebrew Analytics",
+    "category": "devtools",
+    "risk": "safe",
+    "summary": "Exports HOMEBREW_NO_ANALYTICS=1 in your shell profile so Homebrew stops reporting formula installs and errors.",
+    "tradeoff": "None. Takes effect in new shell sessions.",
+    "requiresAdmin": false,
+    "supportsMDM": false,
+    "detectApp": {
+      "binaries": ["brew"],
+      "configPaths": ["/opt/homebrew/bin/brew", "/usr/local/bin/brew"]
+    },
+    "spec": {
+      "type": "shellEnv",
+      "variable": "HOMEBREW_NO_ANALYTICS",
+      "hardenedValue": "1",
+      "acceptedHardenedValues": ["1", "true", "TRUE"],
+      "defaultWhenUnset": "0"
+    }
+  },
+  {
     "id": "devtools.global.do-not-track",
     "title": "Set Global Console DO_NOT_TRACK=1",
     "category": "devtools",
@@ -82,6 +223,26 @@
     }
   },
   {
+    "id": "devtools.go.telemetry",
+    "title": "Disable Go Toolchain Telemetry",
+    "category": "devtools",
+    "risk": "safe",
+    "summary": "Exports GOTELEMETRY=off to opt out of Go compiler and gopls telemetry collection.",
+    "tradeoff": "None.",
+    "requiresAdmin": false,
+    "supportsMDM": false,
+    "detectApp": {
+      "binaries": ["go"]
+    },
+    "spec": {
+      "type": "shellEnv",
+      "variable": "GOTELEMETRY",
+      "hardenedValue": "off",
+      "acceptedHardenedValues": ["off", "OFF"],
+      "defaultWhenUnset": "local"
+    }
+  },
+  {
     "id": "devtools.nextjs.telemetry",
     "title": "Disable Next.js CLI Telemetry",
     "category": "devtools",
@@ -96,6 +257,26 @@
     "spec": {
       "type": "shellEnv",
       "variable": "NEXT_TELEMETRY_DISABLED",
+      "hardenedValue": "1",
+      "acceptedHardenedValues": ["1", "true", "TRUE"],
+      "defaultWhenUnset": "0"
+    }
+  },
+  {
+    "id": "devtools.nuxt.telemetry",
+    "title": "Disable Nuxt CLI Telemetry",
+    "category": "devtools",
+    "risk": "safe",
+    "summary": "Exports NUXT_TELEMETRY_DISABLED=1 so Nuxt stops collecting anonymous framework telemetry.",
+    "tradeoff": "None.",
+    "requiresAdmin": false,
+    "supportsMDM": false,
+    "detectApp": {
+      "binaries": ["node", "npm", "pnpm", "bun"]
+    },
+    "spec": {
+      "type": "shellEnv",
+      "variable": "NUXT_TELEMETRY_DISABLED",
       "hardenedValue": "1",
       "acceptedHardenedValues": ["1", "true", "TRUE"],
       "defaultWhenUnset": "0"
@@ -142,6 +323,128 @@
     }
   },
   {
+    "id": "devtools.prisma.telemetry",
+    "title": "Disable Prisma ORM Telemetry",
+    "category": "devtools",
+    "risk": "safe",
+    "summary": "Exports CHECKPOINT_DISABLE=1 to silence Prisma CLI and HashiCorp Checkpoint version/usage telemetry.",
+    "tradeoff": "None.",
+    "requiresAdmin": false,
+    "supportsMDM": false,
+    "detectApp": {
+      "binaries": ["node", "npm", "pnpm", "bun", "terraform"]
+    },
+    "spec": {
+      "type": "shellEnv",
+      "variable": "CHECKPOINT_DISABLE",
+      "hardenedValue": "1",
+      "acceptedHardenedValues": ["1", "true", "TRUE"],
+      "defaultWhenUnset": "0"
+    }
+  },
+  {
+    "id": "devtools.storybook.telemetry",
+    "title": "Disable Storybook Telemetry",
+    "category": "devtools",
+    "risk": "safe",
+    "summary": "Exports STORYBOOK_DISABLE_TELEMETRY=1 so Storybook stops sending anonymous usage metrics.",
+    "tradeoff": "None.",
+    "requiresAdmin": false,
+    "supportsMDM": false,
+    "detectApp": {
+      "binaries": ["node", "npm", "pnpm", "bun"]
+    },
+    "spec": {
+      "type": "shellEnv",
+      "variable": "STORYBOOK_DISABLE_TELEMETRY",
+      "hardenedValue": "1",
+      "acceptedHardenedValues": ["1", "true", "TRUE"],
+      "defaultWhenUnset": "0"
+    }
+  },
+  {
+    "id": "devtools.wrangler.telemetry",
+    "title": "Disable Cloudflare Wrangler Telemetry",
+    "category": "devtools",
+    "risk": "safe",
+    "summary": "Exports WRANGLER_SEND_METRICS=false to opt out of Cloudflare Workers CLI telemetry.",
+    "tradeoff": "None.",
+    "requiresAdmin": false,
+    "supportsMDM": false,
+    "detectApp": {
+      "binaries": ["node", "npm", "pnpm", "bun", "wrangler"]
+    },
+    "spec": {
+      "type": "shellEnv",
+      "variable": "WRANGLER_SEND_METRICS",
+      "hardenedValue": "false",
+      "acceptedHardenedValues": ["false", "FALSE", "0"],
+      "defaultWhenUnset": "true"
+    }
+  },
+  {
+    "id": "devtools.stripe.telemetry",
+    "title": "Disable Stripe CLI Telemetry",
+    "category": "devtools",
+    "risk": "safe",
+    "summary": "Exports STRIPE_CLI_TELEMETRY_OPTOUT=1 so Stripe CLI does not transmit command telemetry.",
+    "tradeoff": "None.",
+    "requiresAdmin": false,
+    "supportsMDM": false,
+    "detectApp": {
+      "binaries": ["stripe"]
+    },
+    "spec": {
+      "type": "shellEnv",
+      "variable": "STRIPE_CLI_TELEMETRY_OPTOUT",
+      "hardenedValue": "1",
+      "acceptedHardenedValues": ["1", "true", "TRUE"],
+      "defaultWhenUnset": "0"
+    }
+  },
+  {
+    "id": "devtools.aws.sam-telemetry",
+    "title": "Disable AWS SAM CLI Telemetry",
+    "category": "devtools",
+    "risk": "safe",
+    "summary": "Exports SAM_CLI_TELEMETRY=0 so AWS SAM CLI stops reporting invocations to Amazon.",
+    "tradeoff": "None.",
+    "requiresAdmin": false,
+    "supportsMDM": false,
+    "detectApp": {
+      "binaries": ["aws", "sam"],
+      "configPaths": ["~/.aws"]
+    },
+    "spec": {
+      "type": "shellEnv",
+      "variable": "SAM_CLI_TELEMETRY",
+      "hardenedValue": "0",
+      "acceptedHardenedValues": ["0", "false", "FALSE"],
+      "defaultWhenUnset": "1"
+    }
+  },
+  {
+    "id": "devtools.azure.cli-telemetry",
+    "title": "Disable Azure CLI Telemetry",
+    "category": "devtools",
+    "risk": "safe",
+    "summary": "Exports AZURE_CORE_COLLECT_TELEMETRY=false so Azure CLI stops sending usage analytics to Microsoft.",
+    "tradeoff": "None.",
+    "requiresAdmin": false,
+    "supportsMDM": false,
+    "detectApp": {
+      "binaries": ["az"],
+      "configPaths": ["~/.azure"]
+    },
+    "spec": {
+      "type": "shellEnv",
+      "variable": "AZURE_CORE_COLLECT_TELEMETRY",
+      "hardenedValue": "false",
+      "acceptedHardenedValues": ["false", "FALSE", "0"],
+      "defaultWhenUnset": "true"
+    }
+  },
+  {
     "id": "devtools.dotnet.telemetry",
     "title": "Disable .NET CLI Telemetry",
     "category": "devtools",
@@ -156,6 +459,66 @@
     "spec": {
       "type": "shellEnv",
       "variable": "DOTNET_CLI_TELEMETRY_OPTOUT",
+      "hardenedValue": "1",
+      "acceptedHardenedValues": ["1", "true", "TRUE"],
+      "defaultWhenUnset": "0"
+    }
+  },
+  {
+    "id": "devtools.pulumi.telemetry",
+    "title": "Disable Pulumi CLI Telemetry",
+    "category": "devtools",
+    "risk": "safe",
+    "summary": "Exports PULUMI_SKIP_UPDATE_CHECK=true to silence Pulumi update/usage check pings.",
+    "tradeoff": "None.",
+    "requiresAdmin": false,
+    "supportsMDM": false,
+    "detectApp": {
+      "binaries": ["pulumi"]
+    },
+    "spec": {
+      "type": "shellEnv",
+      "variable": "PULUMI_SKIP_UPDATE_CHECK",
+      "hardenedValue": "true",
+      "acceptedHardenedValues": ["true", "TRUE", "1"],
+      "defaultWhenUnset": "false"
+    }
+  },
+  {
+    "id": "devtools.angular.telemetry",
+    "title": "Disable Angular CLI Analytics",
+    "category": "devtools",
+    "risk": "safe",
+    "summary": "Exports NG_CLI_ANALYTICS=false so Angular CLI stops sending command telemetry to Google.",
+    "tradeoff": "None.",
+    "requiresAdmin": false,
+    "supportsMDM": false,
+    "detectApp": {
+      "binaries": ["node", "npm", "pnpm", "bun"]
+    },
+    "spec": {
+      "type": "shellEnv",
+      "variable": "NG_CLI_ANALYTICS",
+      "hardenedValue": "false",
+      "acceptedHardenedValues": ["false", "FALSE", "0"],
+      "defaultWhenUnset": "true"
+    }
+  },
+  {
+    "id": "devtools.gatsby.telemetry",
+    "title": "Disable Gatsby CLI Telemetry",
+    "category": "devtools",
+    "risk": "safe",
+    "summary": "Exports GATSBY_TELEMETRY_DISABLED=1 to opt out of Gatsby anonymous build telemetry.",
+    "tradeoff": "None.",
+    "requiresAdmin": false,
+    "supportsMDM": false,
+    "detectApp": {
+      "binaries": ["node", "npm", "pnpm", "bun"]
+    },
+    "spec": {
+      "type": "shellEnv",
+      "variable": "GATSBY_TELEMETRY_DISABLED",
       "hardenedValue": "1",
       "acceptedHardenedValues": ["1", "true", "TRUE"],
       "defaultWhenUnset": "0"

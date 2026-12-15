@@ -11,11 +11,77 @@ struct BattenCoreTests {
     @Test("Bundled rule catalog loads and validates cleanly")
     func testCatalogLoadsAndValidates() throws {
         let catalog = try RuleCatalog.loadBundled()
-        #expect(catalog.rules.count >= 35)
+        #expect(catalog.rules.count >= 80)
         try catalog.validate()
 
         let categories = Set(catalog.rules.map(\.category))
         #expect(categories == Set(RuleCategory.allCases))
+    }
+
+    @Test("BackgroundRadarScanner detects orphaned and telemetry agents in isolated temp dir")
+    func testBackgroundRadarScanner() throws {
+        let tempDir = FileManager.default.temporaryDirectory
+            .appendingPathComponent("batten-radar-test-\(UUID().uuidString)")
+        try FileManager.default.createDirectory(at: tempDir, withIntermediateDirectories: true)
+        defer { try? FileManager.default.removeItem(at: tempDir) }
+
+        let orphanPlist: [String: Any] = [
+            "Label": "com.adobe.GC.Invoker-1.0",
+            "ProgramArguments": ["/nonexistent/path/AdobeGCInvoker"],
+            "RunAtLoad": true
+        ]
+        let orphanData = try PropertyListSerialization.data(fromPropertyList: orphanPlist, format: .xml, options: 0)
+        try orphanData.write(to: tempDir.appendingPathComponent("com.adobe.GC.Invoker-1.0.plist"))
+
+        let updaterPlist: [String: Any] = [
+            "Label": "com.google.keystone.agent",
+            "ProgramArguments": ["/bin/ls"],
+            "RunAtLoad": true
+        ]
+        let updaterData = try PropertyListSerialization.data(fromPropertyList: updaterPlist, format: .xml, options: 0)
+        try updaterData.write(to: tempDir.appendingPathComponent("com.google.keystone.agent.plist"))
+
+        let scanner = BackgroundRadarScanner(
+            homeDirectory: tempDir.path,
+            customDirectories: [(.userAgent, tempDir.path)]
+        )
+        let report = scanner.scan()
+        #expect(report.items.count == 2)
+        #expect(report.orphanedCount == 1)
+        #expect(report.telemetryCount == 1)
+        #expect(report.items.first?.isOrphaned == true)
+        #expect(report.items.first?.vendor == "Adobe")
+    }
+
+    @Test("PrivacyTracesScanner reads QuarantineEventsV2 SQLite records cleanly")
+    func testQuarantineDatabaseScan() throws {
+        let tempDir = FileManager.default.temporaryDirectory
+            .appendingPathComponent("batten-traces-test-\(UUID().uuidString)")
+        try FileManager.default.createDirectory(at: tempDir, withIntermediateDirectories: true)
+        defer { try? FileManager.default.removeItem(at: tempDir) }
+
+        let dbPath = tempDir.appendingPathComponent("QuarantineEventsV2").path
+        let runner = ProcessRunner()
+        let setupSQL = """
+        CREATE TABLE LSQuarantineEvent (
+            LSQuarantineEventIdentifier TEXT,
+            LSQuarantineTimeStamp REAL,
+            LSQuarantineAgentName TEXT,
+            LSQuarantineOriginURLString TEXT,
+            LSQuarantineDataURLString TEXT
+        );
+        INSERT INTO LSQuarantineEvent VALUES ('id-1', 750000000.0, 'Google Chrome', 'https://example.com', 'https://example.com/file.dmg');
+        INSERT INTO LSQuarantineEvent VALUES ('id-2', 750000100.0, 'Safari', 'https://apple.com', 'https://apple.com/app.pkg');
+        """
+        let out = runner.run("/usr/bin/sqlite3", arguments: [dbPath, setupSQL])
+        #expect(out.status == 0)
+
+        let scanner = PrivacyTracesScanner(homeDirectory: tempDir.path)
+        let audit = scanner.scanQuarantineDatabase(customPath: dbPath)
+        #expect(audit.accessible == true)
+        #expect(audit.totalCount == 2)
+        #expect(audit.recentEvents.count == 2)
+        #expect(audit.topAgents.count == 2)
     }
 
     @Test("JSON config probe handles VS Code JSONC comments and trailing commas")

@@ -75,6 +75,25 @@
     }
   },
   {
+    "id": "macos.apple-intelligence.writing-tools",
+    "title": "Disable Apple Intelligence Writing Tools",
+    "category": "macos",
+    "risk": "strict",
+    "summary": "Prevents macOS Writing Tools from sending selected text to Apple Private Cloud Compute or on-device models.",
+    "tradeoff": "Removes Proofread, Rewrite, and Summarize actions from text context menus.",
+    "requiresAdmin": false,
+    "supportsMDM": true,
+    "spec": {
+      "type": "defaults",
+      "domain": "com.apple.applicationaccess",
+      "key": "allowWritingTools",
+      "valueType": "bool",
+      "hardenedValue": false,
+      "defaultWhenUnset": true,
+      "mdmDomain": "com.apple.applicationaccess"
+    }
+  },
+  {
     "id": "macos.lookup.suggestions",
     "title": "Disable Look Up Online Suggestions",
     "category": "macos",
@@ -87,6 +106,43 @@
       "type": "defaults",
       "domain": "com.apple.lookup.shared",
       "key": "LookupSuggestionsDisabled",
+      "valueType": "bool",
+      "hardenedValue": true,
+      "defaultWhenUnset": false
+    }
+  },
+  {
+    "id": "macos.spotlight.feedback",
+    "title": "Disable Spotlight Search Analytics & Suggestions",
+    "category": "macos",
+    "risk": "moderate",
+    "summary": "Prevents Spotlight from transmitting search query telemetry and suggestions back to Apple.",
+    "tradeoff": "Spotlight remains fast for local files and apps, without online Siri Knowledge cards.",
+    "requiresAdmin": false,
+    "supportsMDM": true,
+    "spec": {
+      "type": "defaults",
+      "domain": "com.apple.Spotlight",
+      "key": "SuggestionsEnabled",
+      "valueType": "bool",
+      "hardenedValue": false,
+      "defaultWhenUnset": true,
+      "mdmDomain": "com.apple.Spotlight"
+    }
+  },
+  {
+    "id": "macos.mail.remote-content",
+    "title": "Block Remote Tracking Pixels in Apple Mail",
+    "category": "macos",
+    "risk": "safe",
+    "summary": "Prevents Apple Mail from automatically loading remote images that leak your IP address and open times.",
+    "tradeoff": "Remote images in emails show a manual Load button instead of loading automatically.",
+    "requiresAdmin": false,
+    "supportsMDM": false,
+    "spec": {
+      "type": "defaults",
+      "domain": "com.apple.mail-shared",
+      "key": "DisableURLLoading",
       "valueType": "bool",
       "hardenedValue": true,
       "defaultWhenUnset": false
@@ -136,7 +192,7 @@
     "category": "macos",
     "risk": "safe",
     "summary": "Stops Safari from silently loading web pages in the background before you press Return.",
-    "tradeoff": "Negligible; pages only load once you actually navigate to them.",
+    "tradeoff": "None. Pages load normally once you actually navigate to them.",
     "requiresAdmin": false,
     "supportsMDM": false,
     "spec": {
@@ -155,7 +211,7 @@
     "category": "macos",
     "risk": "safe",
     "summary": "Disables Privacy-Preserving Ad Measurement (Private Click Measurement) reporting in Safari.",
-    "tradeoff": "None for browsing; stops Safari from sending aggregate ad conversion pings.",
+    "tradeoff": "None. Stops Safari from sending aggregate ad conversion pings.",
     "requiresAdmin": false,
     "supportsMDM": false,
     "spec": {
@@ -165,6 +221,25 @@
       "valueType": "bool",
       "hardenedValue": false,
       "defaultWhenUnset": true,
+      "plistPath": "~/Library/Containers/com.apple.Safari/Data/Library/Preferences/com.apple.Safari.plist"
+    }
+  },
+  {
+    "id": "macos.safari.do-not-track",
+    "title": "Send Do Not Track Header in Safari",
+    "category": "macos",
+    "risk": "safe",
+    "summary": "Configures Safari to send the SendDoNotTrackHTTPHeader signal on outgoing web requests.",
+    "tradeoff": "None.",
+    "requiresAdmin": false,
+    "supportsMDM": false,
+    "spec": {
+      "type": "defaults",
+      "domain": "com.apple.Safari",
+      "key": "SendDoNotTrackHTTPHeader",
+      "valueType": "bool",
+      "hardenedValue": true,
+      "defaultWhenUnset": false,
       "plistPath": "~/Library/Containers/com.apple.Safari/Data/Library/Preferences/com.apple.Safari.plist"
     }
   },
@@ -224,6 +299,137 @@
       "defaultWhenUnset": true,
       "plistPath": "/Library/Application Support/CrashReporter/DiagnosticMessagesHistory.plist",
       "mdmDomain": "com.apple.SubmitDiagInfo"
+    }
+  },
+  {
+    "id": "macos.firewall.enabled",
+    "title": "Enable macOS Application Firewall",
+    "category": "macos",
+    "risk": "safe",
+    "summary": "Ensures the built-in macOS Application Firewall (ALF) is active to block unsolicited incoming connections.",
+    "tradeoff": "None. First time a listening server app launches, macOS asks whether to allow incoming connections.",
+    "requiresAdmin": true,
+    "supportsMDM": true,
+    "spec": {
+      "type": "defaults",
+      "domain": "com.apple.alf",
+      "key": "globalstate",
+      "valueType": "int",
+      "hardenedValue": 1,
+      "defaultWhenUnset": 0,
+      "plistPath": "/Library/Preferences/com.apple.alf.plist",
+      "mdmDomain": "com.apple.security.firewall"
+    }
+  },
+  {
+    "id": "macos.firewall.stealth",
+    "title": "Enable Firewall Stealth Mode",
+    "category": "macos",
+    "risk": "safe",
+    "summary": "Prevents your Mac from responding to network ICMP ping probes and unauthorized port scans on public Wi-Fi.",
+    "tradeoff": "None. Other devices on the LAN cannot ping this Mac.",
+    "requiresAdmin": true,
+    "supportsMDM": true,
+    "spec": {
+      "type": "defaults",
+      "domain": "com.apple.alf",
+      "key": "stealthenabled",
+      "valueType": "int",
+      "hardenedValue": 1,
+      "defaultWhenUnset": 0,
+      "plistPath": "/Library/Preferences/com.apple.alf.plist",
+      "mdmDomain": "com.apple.security.firewall"
+    }
+  },
+  {
+    "id": "macos.airdrop.contacts-only",
+    "title": "Restrict AirDrop to Contacts Only",
+    "category": "macos",
+    "risk": "safe",
+    "summary": "Ensures AirDrop is not left open to Everyone, preventing unsolicited drops and nearby device tracking.",
+    "tradeoff": "Non-contacts cannot AirDrop files unless you temporarily allow Everyone.",
+    "requiresAdmin": false,
+    "supportsMDM": false,
+    "spec": {
+      "type": "defaults",
+      "domain": "com.apple.sharingd",
+      "key": "DiscoverableMode",
+      "valueType": "string",
+      "hardenedValue": "Contacts Only",
+      "defaultWhenUnset": "Everyone"
+    }
+  },
+  {
+    "id": "macos.screensaver.require-password",
+    "title": "Require Password Immediately After Sleep",
+    "category": "macos",
+    "risk": "safe",
+    "summary": "Sets zero grace period before requiring Touch ID or password when waking from sleep or screensaver.",
+    "tradeoff": "None.",
+    "requiresAdmin": false,
+    "supportsMDM": false,
+    "spec": {
+      "type": "defaults",
+      "domain": "com.apple.screensaver",
+      "key": "askForPasswordDelay",
+      "valueType": "int",
+      "hardenedValue": 0,
+      "defaultWhenUnset": 5
+    }
+  },
+  {
+    "id": "macos.bonjour.multicast",
+    "title": "Disable Bonjour Multicast Advertisements",
+    "category": "macos",
+    "risk": "strict",
+    "summary": "Stops mDNSResponder from broadcasting your Mac's hostname and local services on untrusted Wi-Fi networks.",
+    "tradeoff": "Disables AirDrop discovery, AirPlay, and local .local printer discovery on LAN.",
+    "requiresAdmin": true,
+    "supportsMDM": false,
+    "spec": {
+      "type": "defaults",
+      "domain": "com.apple.mDNSResponder",
+      "key": "NoMulticastAdvertisements",
+      "valueType": "bool",
+      "hardenedValue": true,
+      "defaultWhenUnset": false,
+      "plistPath": "/Library/Preferences/com.apple.mDNSResponder.plist"
+    }
+  },
+  {
+    "id": "macos.cloud.default-save-local",
+    "title": "Default Document Save Location to Local Disk",
+    "category": "macos",
+    "risk": "safe",
+    "summary": "Prevents Apple apps from defaulting new documents directly into iCloud Drive.",
+    "tradeoff": "None. You can still choose iCloud Drive manually in the Save dialog.",
+    "requiresAdmin": false,
+    "supportsMDM": false,
+    "spec": {
+      "type": "defaults",
+      "domain": "NSGlobalDomain",
+      "key": "NSDocumentSaveNewDocumentsToCloud",
+      "valueType": "bool",
+      "hardenedValue": false,
+      "defaultWhenUnset": true
+    }
+  },
+  {
+    "id": "macos.desktopservices.dsstore-network",
+    "title": "Stop Writing .DS_Store Metadata on Network Volumes",
+    "category": "macos",
+    "risk": "safe",
+    "summary": "Stops Finder from leaking folder view metadata via hidden .DS_Store files on SMB/NFS shares.",
+    "tradeoff": "None.",
+    "requiresAdmin": false,
+    "supportsMDM": false,
+    "spec": {
+      "type": "defaults",
+      "domain": "com.apple.desktopservices",
+      "key": "DSDontWriteNetworkStores",
+      "valueType": "bool",
+      "hardenedValue": true,
+      "defaultWhenUnset": false
     }
   }
 ]
