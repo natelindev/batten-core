@@ -66,10 +66,11 @@ struct BattenCLI {
 
             case "radar":
                 let report = BackgroundRadarScanner().scan()
-                print("Batten Background Radar — \(report.items.count) items (\(report.runningCount) running, \(report.orphanedCount) orphaned, \(report.telemetryCount) updater/telemetry, \(report.disabledCount) disabled)\n")
+                print("Batten Background Radar — \(report.items.count) items (\(report.runningCount) running, \(report.orphanedCount) orphaned, \(report.telemetryCount) updater/telemetry, \(report.unsignedCount) unsigned/ad-hoc)\n")
                 for item in report.items.prefix(40) {
                     let status = item.isOrphaned ? "ORPHAN" : (item.isDisabled ? "OFF   " : (item.isRunning ? "RUN   " : "IDLE  "))
-                    print("  [\(status)] \(item.vendor.padding(toLength: 12, withPad: " ", startingAt: 0)) \(item.label) (\(item.scope.displayName))")
+                    let sig = item.signature.status.displayName.padding(toLength: 8, withPad: " ", startingAt: 0)
+                    print("  [\(status)] [\(sig)] \(item.vendor.padding(toLength: 12, withPad: " ", startingAt: 0)) \(item.label)")
                 }
 
             case "traces":
@@ -81,6 +82,38 @@ struct BattenCLI {
                     let mb = String(format: "%.1f MB", Double(bucket.totalBytes) / 1_048_576.0)
                     print("  \(bucket.title): \(bucket.fileCount) files (\(mb))")
                 }
+
+            case "permissions":
+                let report = PermissionsAuditor().scan()
+                print("Batten Permissions Audit — \(report.allowedCount) granted (\(report.orphanedCount) orphaned)")
+                for grant in report.grants.filter(\.allowed).prefix(50) {
+                    let state = grant.isInstalled ? "OK    " : "ORPHAN"
+                    print("  [\(state)] \(grant.service.displayName.padding(toLength: 16, withPad: " ", startingAt: 0)) \(grant.displayName) (\(grant.client))")
+                }
+
+            case "network":
+                let report = await NetworkTelemetryScanner().scan()
+                print("Batten Live Network — \(report.connections.count) active TCP connections across \(report.uniqueProcessCount) processes (\(report.telemetryConnections.count) telemetry flagged)\n")
+                for conn in report.connections.prefix(40) {
+                    let tag = conn.telemetryProvider.map { "TELEMETRY: \($0)" } ?? "ACTIVE"
+                    print("  [\(tag)] \(conn.processName) (PID \(conn.pid)) -> \(conn.displayRemote)")
+                }
+
+            case "report":
+                let scanner = BattenScanner(catalog: catalog)
+                let scan = await scanner.scan()
+                let radar = BackgroundRadarScanner().scan()
+                let traces = PrivacyTracesScanner().scan()
+                let perms = PermissionsAuditor().scan()
+                let net = await NetworkTelemetryScanner().scan()
+                let md = AuditReportExporter().renderMarkdown(
+                    scan: scan,
+                    radar: radar,
+                    traces: traces,
+                    permissions: perms,
+                    network: net
+                )
+                print(md)
 
             case "--help", "-h", "help":
                 printUsage()

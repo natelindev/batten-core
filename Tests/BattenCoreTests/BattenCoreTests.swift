@@ -181,4 +181,51 @@ struct BattenCoreTests {
         #expect(mdm?.contains("<string>com.google.Chrome</string>") == true)
         #expect(mdm?.contains("<false/>") == true)
     }
+
+    @Test("CodeSignatureInspector identifies Apple system binaries and missing files")
+    func testCodeSignatureInspector() {
+        let appleSig = CodeSignatureInspector.inspect(path: "/bin/ls")
+        #expect(appleSig.status == .apple)
+
+        let missingSig = CodeSignatureInspector.inspect(path: "/nonexistent/batten/bin")
+        #expect(missingSig.status == .missing)
+    }
+
+    @Test("PermissionsAuditor parses isolated TCC SQLite database")
+    func testPermissionsAuditor() throws {
+        let tempDir = FileManager.default.temporaryDirectory
+            .appendingPathComponent("batten-tcc-test-\(UUID().uuidString)")
+        try FileManager.default.createDirectory(at: tempDir, withIntermediateDirectories: true)
+        defer { try? FileManager.default.removeItem(at: tempDir) }
+
+        let dbPath = tempDir.appendingPathComponent("TCC.db").path
+        let runner = ProcessRunner()
+        let setup = """
+        CREATE TABLE access (
+            service TEXT,
+            client TEXT,
+            auth_value INTEGER,
+            last_modified INTEGER
+        );
+        INSERT INTO access VALUES ('kTCCServiceMicrophone', 'com.example.ghostapp', 2, 1730000000);
+        INSERT INTO access VALUES ('kTCCServiceCamera', 'com.apple.Safari', 2, 1730000000);
+        INSERT INTO access VALUES ('kTCCServiceScreenCapture', 'com.example.denied', 0, 1730000000);
+        """
+        #expect(runner.run("/usr/bin/sqlite3", arguments: [dbPath, setup]).status == 0)
+
+        let report = PermissionsAuditor(homeDirectory: tempDir.path).scan(
+            customUserDB: dbPath,
+            customSystemDB: tempDir.appendingPathComponent("missing.db").path
+        )
+        #expect(report.userDatabaseAccessible == true)
+        #expect(report.allowedCount == 2)
+        #expect(report.orphanedCount == 1)
+    }
+
+    @Test("NetworkTelemetryScanner matches known telemetry host signatures")
+    func testTelemetryEndpointMatching() {
+        #expect(NetworkTelemetryScanner.matchTelemetryProvider(host: "vortex.data.microsoft.com") == "Microsoft Telemetry")
+        #expect(NetworkTelemetryScanner.matchTelemetryProvider(host: "o123.ingest.sentry.io") == "Sentry Error Tracking")
+        #expect(NetworkTelemetryScanner.matchTelemetryProvider(host: "github.com") == nil)
+    }
 }

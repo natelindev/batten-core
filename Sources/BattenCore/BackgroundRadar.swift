@@ -51,6 +51,7 @@ public struct BackgroundItem: Codable, Identifiable, Equatable, Sendable {
     public let isDisabled: Bool
     public let isOrphaned: Bool
     public let classification: BackgroundItemClassification
+    public let signature: CodeSignatureInfo
 
     public init(
         label: String,
@@ -65,7 +66,8 @@ public struct BackgroundItem: Codable, Identifiable, Equatable, Sendable {
         pid: Int?,
         isDisabled: Bool,
         isOrphaned: Bool,
-        classification: BackgroundItemClassification
+        classification: BackgroundItemClassification,
+        signature: CodeSignatureInfo = CodeSignatureInfo(status: .unknown)
     ) {
         self.label = label
         self.vendor = vendor
@@ -80,6 +82,7 @@ public struct BackgroundItem: Codable, Identifiable, Equatable, Sendable {
         self.isDisabled = isDisabled
         self.isOrphaned = isOrphaned
         self.classification = classification
+        self.signature = signature
     }
 }
 
@@ -96,6 +99,7 @@ public struct BackgroundRadarReport: Codable, Equatable, Sendable {
     public var orphanedCount: Int { items.filter(\.isOrphaned).count }
     public var telemetryCount: Int { items.filter { $0.classification == .telemetryOrUpdater }.count }
     public var disabledCount: Int { items.filter(\.isDisabled).count }
+    public var unsignedCount: Int { items.filter { $0.signature.status == .unsigned || $0.signature.status == .adhoc }.count }
 }
 
 public struct BackgroundRadarScanner: Sendable {
@@ -162,6 +166,13 @@ public struct BackgroundRadarScanner: Sendable {
                     return !fm.fileExists(atPath: expanded)
                 }()
 
+                let expandedExec = execPath.map {
+                    $0.hasPrefix("~/") ? homeDirectory + String($0.dropFirst(1)) : $0
+                }
+                let sig = isOrphaned
+                    ? CodeSignatureInfo(status: .missing)
+                    : CodeSignatureInspector.inspect(path: expandedExec)
+
                 let vendor = inferVendor(label: label, execPath: execPath)
                 let classification = classify(label: label, execPath: execPath, isOrphaned: isOrphaned)
 
@@ -178,7 +189,8 @@ public struct BackgroundRadarScanner: Sendable {
                     pid: pid,
                     isDisabled: isDisabled,
                     isOrphaned: isOrphaned,
-                    classification: classification
+                    classification: classification,
+                    signature: sig
                 ))
             }
         }
