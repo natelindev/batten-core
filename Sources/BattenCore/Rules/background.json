@@ -1,0 +1,106 @@
+[
+  {
+    "id": "background.adobe.genuine-service",
+    "title": "Disable Adobe Genuine Service Background Agents",
+    "category": "background",
+    "risk": "safe",
+    "summary": "Disables Adobe's persistent license verification and telemetry background LaunchAgents.",
+    "tradeoff": "Stops Adobe Genuine Service background polling; Adobe apps remain usable.",
+    "requiresAdmin": false,
+    "supportsMDM": false,
+    "detectApp": {
+      "configPaths": [
+        "/Library/LaunchAgents/com.adobe.GC.Invoker-1.0.plist",
+        "/Library/LaunchAgents/com.adobe.GC.Scheduler-1.0.plist",
+        "~/Library/LaunchAgents/com.adobe.GC.Invoker-1.0.plist"
+      ]
+    },
+    "spec": {
+      "type": "launchAgent",
+      "labels": ["com.adobe.GC.Invoker-1.0", "com.adobe.GC.Scheduler-1.0"],
+      "plistPaths": [
+        "/Library/LaunchAgents/com.adobe.GC.Invoker-1.0.plist",
+        "/Library/LaunchAgents/com.adobe.GC.Scheduler-1.0.plist",
+        "~/Library/LaunchAgents/com.adobe.GC.Invoker-1.0.plist"
+      ],
+      "scope": "user"
+    }
+  },
+  {
+    "id": "background.adobe.ccxprocess",
+    "title": "Disable Adobe Creative Cloud Background Process",
+    "category": "background",
+    "risk": "moderate",
+    "summary": "Disables Adobe's always-on CCXProcess helper that runs in the background even when Adobe apps are closed.",
+    "tradeoff": "Creative Cloud home screen sync and auto-updates will only run when you open Creative Cloud manually.",
+    "requiresAdmin": false,
+    "supportsMDM": false,
+    "detectApp": {
+      "configPaths": [
+        "/Library/LaunchAgents/com.adobe.ccxprocess.plist",
+        "~/Library/LaunchAgents/com.adobe.ccxprocess.plist"
+      ]
+    },
+    "spec": {
+      "type": "launchAgent",
+      "labels": ["com.adobe.ccxprocess"],
+      "plistPaths": [
+        "/Library/LaunchAgents/com.adobe.ccxprocess.plist",
+        "~/Library/LaunchAgents/com.adobe.ccxprocess.plist"
+      ],
+      "scope": "user"
+    }
+  },
+  {
+    "id": "background.google.keystone",
+    "title": "Disable Google Keystone Background Updater",
+    "category": "background",
+    "risk": "moderate",
+    "summary": "Disables Google's persistent Keystone / GoogleUpdater wake LaunchAgents.",
+    "tradeoff": "Chrome and Google apps will only check for updates when opened rather than periodically in the background.",
+    "requiresAdmin": false,
+    "supportsMDM": false,
+    "detectApp": {
+      "configPaths": [
+        "~/Library/LaunchAgents/com.google.keystone.agent.plist",
+        "~/Library/LaunchAgents/com.google.GoogleUpdater.wake.plist",
+        "/Library/LaunchAgents/com.google.keystone.agent.plist"
+      ]
+    },
+    "spec": {
+      "type": "launchAgent",
+      "labels": ["com.google.keystone.agent", "com.google.GoogleUpdater.wake"],
+      "plistPaths": [
+        "~/Library/LaunchAgents/com.google.keystone.agent.plist",
+        "~/Library/LaunchAgents/com.google.GoogleUpdater.wake.plist",
+        "/Library/LaunchAgents/com.google.keystone.agent.plist"
+      ],
+      "scope": "user"
+    }
+  },
+  {
+    "id": "background.microsoft.autoupdate",
+    "title": "Disable Microsoft AutoUpdate Background Agent",
+    "category": "background",
+    "risk": "moderate",
+    "summary": "Disables Microsoft AutoUpdate's background LaunchAgent daemon.",
+    "tradeoff": "Office updates will no longer check automatically in the background; run Microsoft AutoUpdate manually when desired.",
+    "requiresAdmin": false,
+    "supportsMDM": false,
+    "detectApp": {
+      "configPaths": [
+        "/Library/LaunchAgents/com.microsoft.update.agent.plist",
+        "~/Library/LaunchAgents/com.microsoft.update.agent.plist"
+      ]
+    },
+    "spec": {
+      "type": "launchAgent",
+      "labels": ["com.microsoft.update.agent"],
+      "plistPaths": [
+        "/Library/LaunchAgents/com.microsoft.update.agent.plist",
+        "~/Library/LaunchAgents/com.microsoft.update.agent.plist"
+      ],
+      "scope": "user"
+    }
+  }
+]

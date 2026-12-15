@@ -1,0 +1,229 @@
+[
+  {
+    "id": "macos.adlib.personalized-ads",
+    "title": "Disable Apple Personalized Ads",
+    "category": "macos",
+    "risk": "safe",
+    "summary": "Stops Apple from profiling your activity to serve personalized ads in the App Store, News, and Stocks.",
+    "tradeoff": "None. Ads may still appear inside Apple apps, but they will not be targeted to your account.",
+    "requiresAdmin": false,
+    "supportsMDM": true,
+    "spec": {
+      "type": "defaults",
+      "domain": "com.apple.AdLib",
+      "key": "allowApplePersonalizedAdvertising",
+      "valueType": "bool",
+      "hardenedValue": false,
+      "defaultWhenUnset": true,
+      "mdmDomain": "com.apple.AdLib"
+    }
+  },
+  {
+    "id": "macos.siri.analytics",
+    "title": "Disable Siri & Dictation Analytics",
+    "category": "macos",
+    "risk": "safe",
+    "summary": "Prevents macOS from sharing Siri audio recordings and dictation interaction metrics with Apple.",
+    "tradeoff": "None. Siri and dictation continue working normally.",
+    "requiresAdmin": false,
+    "supportsMDM": false,
+    "spec": {
+      "type": "defaults",
+      "domain": "com.apple.assistant.support",
+      "key": "Siri Data Sharing Opt-In Status",
+      "valueType": "int",
+      "hardenedValue": 2,
+      "defaultWhenUnset": 1
+    }
+  },
+  {
+    "id": "macos.siri.assistant",
+    "title": "Disable Siri Assistant",
+    "category": "macos",
+    "risk": "strict",
+    "summary": "Turns off Siri voice and text assistant along with its background query submission.",
+    "tradeoff": "Disables Siri queries and voice commands across macOS.",
+    "requiresAdmin": false,
+    "supportsMDM": true,
+    "spec": {
+      "type": "defaults",
+      "domain": "com.apple.assistant.support",
+      "key": "Assistant Enabled",
+      "valueType": "bool",
+      "hardenedValue": false,
+      "defaultWhenUnset": true,
+      "mdmDomain": "com.apple.assistant.support"
+    }
+  },
+  {
+    "id": "macos.apple-intelligence.external",
+    "title": "Block External AI Extensions in Apple Intelligence",
+    "category": "macos",
+    "risk": "moderate",
+    "summary": "Disables third-party external model integrations (such as ChatGPT handoff) within Apple Intelligence and Siri.",
+    "tradeoff": "Siri and Writing Tools will not hand off requests to external cloud AI providers.",
+    "requiresAdmin": false,
+    "supportsMDM": true,
+    "spec": {
+      "type": "defaults",
+      "domain": "com.apple.applicationaccess",
+      "key": "allowExternalIntelligenceIntegrations",
+      "valueType": "bool",
+      "hardenedValue": false,
+      "defaultWhenUnset": true,
+      "mdmDomain": "com.apple.applicationaccess"
+    }
+  },
+  {
+    "id": "macos.lookup.suggestions",
+    "title": "Disable Look Up Online Suggestions",
+    "category": "macos",
+    "risk": "moderate",
+    "summary": "Stops macOS Look Up from sending highlighted words and phrases to Apple servers for web definitions.",
+    "tradeoff": "Look Up will use local dictionaries and Wikipedia cache instead of live web suggestions.",
+    "requiresAdmin": false,
+    "supportsMDM": false,
+    "spec": {
+      "type": "defaults",
+      "domain": "com.apple.lookup.shared",
+      "key": "LookupSuggestionsDisabled",
+      "valueType": "bool",
+      "hardenedValue": true,
+      "defaultWhenUnset": false
+    }
+  },
+  {
+    "id": "macos.safari.universal-search",
+    "title": "Disable Safari Smart Search Suggestions",
+    "category": "macos",
+    "risk": "moderate",
+    "summary": "Prevents Safari from sending partial URLs and search queries to Apple for Spotlight and Siri suggestions.",
+    "tradeoff": "Safari address bar will rely on local bookmarks, history, and your chosen search engine.",
+    "requiresAdmin": false,
+    "supportsMDM": false,
+    "spec": {
+      "type": "defaults",
+      "domain": "com.apple.Safari",
+      "key": "UniversalSearchEnabled",
+      "valueType": "bool",
+      "hardenedValue": false,
+      "defaultWhenUnset": true,
+      "plistPath": "~/Library/Containers/com.apple.Safari/Data/Library/Preferences/com.apple.Safari.plist"
+    }
+  },
+  {
+    "id": "macos.safari.suppress-search-suggestions",
+    "title": "Suppress Safari Search Engine Suggestions",
+    "category": "macos",
+    "risk": "moderate",
+    "summary": "Stops Safari from streaming each keystroke in the address bar to your default search engine.",
+    "tradeoff": "Live autocomplete suggestions from your search engine will not appear while typing.",
+    "requiresAdmin": false,
+    "supportsMDM": false,
+    "spec": {
+      "type": "defaults",
+      "domain": "com.apple.Safari",
+      "key": "SuppressSearchSuggestions",
+      "valueType": "bool",
+      "hardenedValue": true,
+      "defaultWhenUnset": false,
+      "plistPath": "~/Library/Containers/com.apple.Safari/Data/Library/Preferences/com.apple.Safari.plist"
+    }
+  },
+  {
+    "id": "macos.safari.preload-top-hit",
+    "title": "Disable Safari Top Hit Preloading",
+    "category": "macos",
+    "risk": "safe",
+    "summary": "Stops Safari from silently loading web pages in the background before you press Return.",
+    "tradeoff": "Negligible; pages only load once you actually navigate to them.",
+    "requiresAdmin": false,
+    "supportsMDM": false,
+    "spec": {
+      "type": "defaults",
+      "domain": "com.apple.Safari",
+      "key": "PreloadTopHit",
+      "valueType": "bool",
+      "hardenedValue": false,
+      "defaultWhenUnset": true,
+      "plistPath": "~/Library/Containers/com.apple.Safari/Data/Library/Preferences/com.apple.Safari.plist"
+    }
+  },
+  {
+    "id": "macos.safari.private-click-measurement",
+    "title": "Disable Safari Ad Attribution Measurement",
+    "category": "macos",
+    "risk": "safe",
+    "summary": "Disables Privacy-Preserving Ad Measurement (Private Click Measurement) reporting in Safari.",
+    "tradeoff": "None for browsing; stops Safari from sending aggregate ad conversion pings.",
+    "requiresAdmin": false,
+    "supportsMDM": false,
+    "spec": {
+      "type": "defaults",
+      "domain": "com.apple.Safari",
+      "key": "WebKitPreferences.privateClickMeasurementEnabled",
+      "valueType": "bool",
+      "hardenedValue": false,
+      "defaultWhenUnset": true,
+      "plistPath": "~/Library/Containers/com.apple.Safari/Data/Library/Preferences/com.apple.Safari.plist"
+    }
+  },
+  {
+    "id": "macos.crashreporter.dialog",
+    "title": "Disable Crash Reporter Prompt",
+    "category": "macos",
+    "risk": "safe",
+    "summary": "Stops the crash reporter dialog from prompting to submit crash logs and system state to Apple.",
+    "tradeoff": "Crash logs are still saved locally in Console.app, but dialogs will not pop up.",
+    "requiresAdmin": false,
+    "supportsMDM": false,
+    "spec": {
+      "type": "defaults",
+      "domain": "com.apple.CrashReporter",
+      "key": "DialogType",
+      "valueType": "string",
+      "hardenedValue": "none",
+      "defaultWhenUnset": "crashreport"
+    }
+  },
+  {
+    "id": "macos.diagnostics.auto-submit",
+    "title": "Disable macOS Diagnostics Auto-Submit",
+    "category": "macos",
+    "risk": "safe",
+    "summary": "Turns off automatic daily diagnostic and usage telemetry reports sent to Apple.",
+    "tradeoff": "None. Requires administrator privileges or an MDM configuration profile.",
+    "requiresAdmin": true,
+    "supportsMDM": true,
+    "spec": {
+      "type": "defaults",
+      "domain": "com.apple.SubmitDiagInfo",
+      "key": "AutoSubmit",
+      "valueType": "bool",
+      "hardenedValue": false,
+      "defaultWhenUnset": true,
+      "plistPath": "/Library/Application Support/CrashReporter/DiagnosticMessagesHistory.plist",
+      "mdmDomain": "com.apple.SubmitDiagInfo"
+    }
+  },
+  {
+    "id": "macos.diagnostics.third-party",
+    "title": "Disable Sharing Analytics with App Developers",
+    "category": "macos",
+    "risk": "safe",
+    "summary": "Stops Apple from forwarding crash logs and usage diagnostics to third-party Mac app developers.",
+    "tradeoff": "None. Requires administrator privileges or an MDM configuration profile.",
+    "requiresAdmin": true,
+    "supportsMDM": true,
+    "spec": {
+      "type": "defaults",
+      "domain": "com.apple.SubmitDiagInfo",
+      "key": "ThirdPartyDataSubmit",
+      "valueType": "bool",
+      "hardenedValue": false,
+      "defaultWhenUnset": true,
+      "plistPath": "/Library/Application Support/CrashReporter/DiagnosticMessagesHistory.plist",
+      "mdmDomain": "com.apple.SubmitDiagInfo"
+    }
+  }
+]

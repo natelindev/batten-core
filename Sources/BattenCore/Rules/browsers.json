@@ -1,0 +1,163 @@
+[
+  {
+    "id": "browsers.chrome.metrics-reporting",
+    "title": "Disable Google Chrome Usage & Crash Reporting",
+    "category": "browsers",
+    "risk": "safe",
+    "summary": "Sets Chrome's enterprise policy to disable automatic usage statistics and crash dump uploads to Google.",
+    "tradeoff": "None. Chrome browsing and extensions are unaffected.",
+    "requiresAdmin": false,
+    "supportsMDM": true,
+    "detectApp": {
+      "appPaths": ["/Applications/Google Chrome.app", "~/Applications/Google Chrome.app"],
+      "bundleIds": ["com.google.Chrome"]
+    },
+    "spec": {
+      "type": "defaults",
+      "domain": "com.google.Chrome",
+      "key": "MetricsReportingEnabled",
+      "valueType": "bool",
+      "hardenedValue": false,
+      "defaultWhenUnset": true,
+      "mdmDomain": "com.google.Chrome"
+    }
+  },
+  {
+    "id": "browsers.chrome.url-keyed-data",
+    "title": "Disable Chrome URL-Keyed Data Collection",
+    "category": "browsers",
+    "risk": "safe",
+    "summary": "Prevents Chrome from sending anonymized URLs of sites you visit to Google.",
+    "tradeoff": "None. Safe Browsing core protection remains active.",
+    "requiresAdmin": false,
+    "supportsMDM": true,
+    "detectApp": {
+      "appPaths": ["/Applications/Google Chrome.app", "~/Applications/Google Chrome.app"],
+      "bundleIds": ["com.google.Chrome"]
+    },
+    "spec": {
+      "type": "defaults",
+      "domain": "com.google.Chrome",
+      "key": "UrlKeyedAnonymizedDataCollectionEnabled",
+      "valueType": "bool",
+      "hardenedValue": false,
+      "defaultWhenUnset": true,
+      "mdmDomain": "com.google.Chrome"
+    }
+  },
+  {
+    "id": "browsers.chrome.search-suggest",
+    "title": "Disable Chrome Address Bar Search Suggestions",
+    "category": "browsers",
+    "risk": "moderate",
+    "summary": "Stops Chrome from transmitting unfinished omnibox typing to your search provider.",
+    "tradeoff": "Autocomplete query suggestions from Google/search providers will be disabled.",
+    "requiresAdmin": false,
+    "supportsMDM": true,
+    "detectApp": {
+      "appPaths": ["/Applications/Google Chrome.app", "~/Applications/Google Chrome.app"],
+      "bundleIds": ["com.google.Chrome"]
+    },
+    "spec": {
+      "type": "defaults",
+      "domain": "com.google.Chrome",
+      "key": "SearchSuggestEnabled",
+      "valueType": "bool",
+      "hardenedValue": false,
+      "defaultWhenUnset": true,
+      "mdmDomain": "com.google.Chrome"
+    }
+  },
+  {
+    "id": "browsers.edge.diagnostic-data",
+    "title": "Disable Microsoft Edge Diagnostic Data",
+    "category": "browsers",
+    "risk": "safe",
+    "summary": "Sets Microsoft Edge diagnostic telemetry level to Off via its managed policy key.",
+    "tradeoff": "None.",
+    "requiresAdmin": false,
+    "supportsMDM": true,
+    "detectApp": {
+      "appPaths": ["/Applications/Microsoft Edge.app", "~/Applications/Microsoft Edge.app"],
+      "bundleIds": ["com.microsoft.edgemac"]
+    },
+    "spec": {
+      "type": "defaults",
+      "domain": "com.microsoft.Edge",
+      "key": "DiagnosticData",
+      "valueType": "int",
+      "hardenedValue": 0,
+      "defaultWhenUnset": 2,
+      "mdmDomain": "com.microsoft.Edge"
+    }
+  },
+  {
+    "id": "browsers.edge.metrics-reporting",
+    "title": "Disable Microsoft Edge Metrics Reporting",
+    "category": "browsers",
+    "risk": "safe",
+    "summary": "Disables crash and usage telemetry uploads in Microsoft Edge.",
+    "tradeoff": "None.",
+    "requiresAdmin": false,
+    "supportsMDM": true,
+    "detectApp": {
+      "appPaths": ["/Applications/Microsoft Edge.app", "~/Applications/Microsoft Edge.app"],
+      "bundleIds": ["com.microsoft.edgemac"]
+    },
+    "spec": {
+      "type": "defaults",
+      "domain": "com.microsoft.Edge",
+      "key": "MetricsReportingEnabled",
+      "valueType": "bool",
+      "hardenedValue": false,
+      "defaultWhenUnset": true,
+      "mdmDomain": "com.microsoft.Edge"
+    }
+  },
+  {
+    "id": "browsers.firefox.telemetry",
+    "title": "Disable Firefox Telemetry",
+    "category": "browsers",
+    "risk": "safe",
+    "summary": "Enables Firefox's native DisableTelemetry enterprise preference so usage pings are not sent to Mozilla.",
+    "tradeoff": "None.",
+    "requiresAdmin": false,
+    "supportsMDM": true,
+    "detectApp": {
+      "appPaths": ["/Applications/Firefox.app", "~/Applications/Firefox.app"],
+      "bundleIds": ["org.mozilla.firefox"]
+    },
+    "spec": {
+      "type": "defaults",
+      "domain": "org.mozilla.firefox",
+      "key": "DisableTelemetry",
+      "valueType": "bool",
+      "hardenedValue": true,
+      "defaultWhenUnset": false,
+      "mdmDomain": "org.mozilla.firefox"
+    }
+  },
+  {
+    "id": "browsers.brave.p3a",
+    "title": "Disable Brave P3A Telemetry",
+    "category": "browsers",
+    "risk": "safe",
+    "summary": "Turns off Brave's Privacy-Preserving Product Analytics (P3A) background reporting.",
+    "tradeoff": "None.",
+    "requiresAdmin": false,
+    "supportsMDM": true,
+    "detectApp": {
+      "appPaths": ["/Applications/Brave Browser.app", "~/Applications/Brave Browser.app"],
+      "bundleIds": ["com.brave.Browser"]
+    },
+    "spec": {
+      "type": "defaults",
+      "domain": "com.brave.Browser",
+      "key": "BraveP3AEnabled",
+      "valueType": "bool",
+      "hardenedValue": false,
+      "defaultWhenUnset": true,
+      "mdmDomain": "com.brave.Browser"
+    }
+  }
+]

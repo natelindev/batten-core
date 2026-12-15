@@ -1,0 +1,142 @@
+[
+  {
+    "id": "apps.office.diagnostic-data",
+    "title": "Set Microsoft Office Diagnostic Data to Zero",
+    "category": "apps",
+    "risk": "safe",
+    "summary": "Configures Microsoft 365 / Office apps (Word, Excel, PowerPoint, Outlook) to send zero optional diagnostic telemetry.",
+    "tradeoff": "None. Core Office documents and sync continue working.",
+    "requiresAdmin": false,
+    "supportsMDM": true,
+    "detectApp": {
+      "appPaths": [
+        "/Applications/Microsoft Word.app",
+        "/Applications/Microsoft Excel.app",
+        "/Applications/Microsoft PowerPoint.app",
+        "/Applications/Microsoft Outlook.app"
+      ]
+    },
+    "spec": {
+      "type": "defaults",
+      "domain": "com.microsoft.office",
+      "key": "DiagnosticDataTypePreference",
+      "valueType": "string",
+      "hardenedValue": "ZeroDiagnosticData",
+      "defaultWhenUnset": "BasicDiagnosticData",
+      "mdmDomain": "com.microsoft.office"
+    }
+  },
+  {
+    "id": "apps.office.send-telemetry",
+    "title": "Disable Microsoft Office Telemetry Pipeline",
+    "category": "apps",
+    "risk": "safe",
+    "summary": "Disables the SendAllTelemetryEnabled switch across Microsoft Office for Mac.",
+    "tradeoff": "None.",
+    "requiresAdmin": false,
+    "supportsMDM": true,
+    "detectApp": {
+      "appPaths": [
+        "/Applications/Microsoft Word.app",
+        "/Applications/Microsoft Excel.app",
+        "/Applications/Microsoft PowerPoint.app",
+        "/Applications/Microsoft Outlook.app"
+      ]
+    },
+    "spec": {
+      "type": "defaults",
+      "domain": "com.microsoft.office",
+      "key": "SendAllTelemetryEnabled",
+      "valueType": "bool",
+      "hardenedValue": false,
+      "defaultWhenUnset": true,
+      "mdmDomain": "com.microsoft.office"
+    }
+  },
+  {
+    "id": "apps.office.autoupdate-telemetry",
+    "title": "Disable Microsoft AutoUpdate Telemetry",
+    "category": "apps",
+    "risk": "safe",
+    "summary": "Stops Microsoft AutoUpdate (MAU) from transmitting hardware and usage telemetry during update checks.",
+    "tradeoff": "None. Update checks still function normally.",
+    "requiresAdmin": false,
+    "supportsMDM": true,
+    "detectApp": {
+      "appPaths": ["/Library/Application Support/Microsoft/MAU2.0/Microsoft AutoUpdate.app"]
+    },
+    "spec": {
+      "type": "defaults",
+      "domain": "com.microsoft.autoupdate2",
+      "key": "SendAllTelemetryEnabled",
+      "valueType": "bool",
+      "hardenedValue": false,
+      "defaultWhenUnset": true,
+      "mdmDomain": "com.microsoft.autoupdate2"
+    }
+  },
+  {
+    "id": "apps.zoom.feedback",
+    "title": "Disable Zoom Feedback & Telemetry Prompts",
+    "category": "apps",
+    "risk": "safe",
+    "summary": "Suppresses post-meeting feedback surveys and usage reporting in Zoom.",
+    "tradeoff": "None.",
+    "requiresAdmin": false,
+    "supportsMDM": true,
+    "detectApp": {
+      "appPaths": ["/Applications/zoom.us.app", "~/Applications/zoom.us.app"]
+    },
+    "spec": {
+      "type": "defaults",
+      "domain": "us.zoom.config",
+      "key": "DisableFeedback",
+      "valueType": "bool",
+      "hardenedValue": true,
+      "defaultWhenUnset": false,
+      "mdmDomain": "us.zoom.config"
+    }
+  },
+  {
+    "id": "apps.iterm2.sparkle-profile",
+    "title": "Disable iTerm2 System Profile Reporting",
+    "category": "apps",
+    "risk": "safe",
+    "summary": "Stops iTerm2's Sparkle updater from attaching anonymous macOS hardware profile metrics on update checks.",
+    "tradeoff": "None. Automatic updates continue working.",
+    "requiresAdmin": false,
+    "supportsMDM": false,
+    "detectApp": {
+      "appPaths": ["/Applications/iTerm.app", "~/Applications/iTerm.app"]
+    },
+    "spec": {
+      "type": "defaults",
+      "domain": "com.googlecode.iterm2",
+      "key": "SUEnableSystemProfile",
+      "valueType": "bool",
+      "hardenedValue": false,
+      "defaultWhenUnset": true
+    }
+  },
+  {
+    "id": "apps.vlc.sparkle-profile",
+    "title": "Disable VLC System Profile Reporting",
+    "category": "apps",
+    "risk": "safe",
+    "summary": "Stops VLC's Sparkle updater from sharing hardware and OS metadata when checking for updates.",
+    "tradeoff": "None.",
+    "requiresAdmin": false,
+    "supportsMDM": false,
+    "detectApp": {
+      "appPaths": ["/Applications/VLC.app", "~/Applications/VLC.app"]
+    },
+    "spec": {
+      "type": "defaults",
+      "domain": "org.videolan.vlc",
+      "key": "SUEnableSystemProfile",
+      "valueType": "bool",
+      "hardenedValue": false,
+      "defaultWhenUnset": true
+    }
+  }
+]

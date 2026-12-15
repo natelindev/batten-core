@@ -1,0 +1,164 @@
+[
+  {
+    "id": "devtools.homebrew.analytics",
+    "title": "Opt Out of Homebrew Analytics",
+    "category": "devtools",
+    "risk": "safe",
+    "summary": "Exports HOMEBREW_NO_ANALYTICS=1 in your shell profile so Homebrew stops reporting formula installs and errors.",
+    "tradeoff": "None. Takes effect in new shell sessions.",
+    "requiresAdmin": false,
+    "supportsMDM": false,
+    "detectApp": {
+      "binaries": ["brew"],
+      "configPaths": ["/opt/homebrew/bin/brew", "/usr/local/bin/brew"]
+    },
+    "spec": {
+      "type": "shellEnv",
+      "variable": "HOMEBREW_NO_ANALYTICS",
+      "hardenedValue": "1",
+      "acceptedHardenedValues": ["1", "true", "TRUE"],
+      "defaultWhenUnset": "0"
+    }
+  },
+  {
+    "id": "devtools.vscode.telemetry",
+    "title": "Disable Visual Studio Code Telemetry",
+    "category": "devtools",
+    "risk": "safe",
+    "summary": "Sets telemetry.telemetryLevel to \"off\" in VS Code user settings to stop usage and crash telemetry to Microsoft.",
+    "tradeoff": "None. Extensions and editor features work normally.",
+    "requiresAdmin": false,
+    "supportsMDM": false,
+    "detectApp": {
+      "appPaths": ["/Applications/Visual Studio Code.app", "~/Applications/Visual Studio Code.app"],
+      "configPaths": ["~/Library/Application Support/Code/User"]
+    },
+    "spec": {
+      "type": "jsonConfig",
+      "filePaths": ["~/Library/Application Support/Code/User/settings.json"],
+      "keyPath": ["telemetry.telemetryLevel"],
+      "hardenedValue": "off",
+      "defaultWhenUnset": "all",
+      "flatKey": true
+    }
+  },
+  {
+    "id": "devtools.cursor.telemetry",
+    "title": "Disable Cursor Editor Telemetry",
+    "category": "devtools",
+    "risk": "safe",
+    "summary": "Sets telemetry.telemetryLevel to \"off\" in Cursor user settings to stop editor telemetry collection.",
+    "tradeoff": "None. AI completions you explicitly invoke still work.",
+    "requiresAdmin": false,
+    "supportsMDM": false,
+    "detectApp": {
+      "appPaths": ["/Applications/Cursor.app", "~/Applications/Cursor.app"],
+      "configPaths": ["~/Library/Application Support/Cursor/User"]
+    },
+    "spec": {
+      "type": "jsonConfig",
+      "filePaths": ["~/Library/Application Support/Cursor/User/settings.json"],
+      "keyPath": ["telemetry.telemetryLevel"],
+      "hardenedValue": "off",
+      "defaultWhenUnset": "all",
+      "flatKey": true
+    }
+  },
+  {
+    "id": "devtools.global.do-not-track",
+    "title": "Set Global Console DO_NOT_TRACK=1",
+    "category": "devtools",
+    "risk": "safe",
+    "summary": "Exports the consoledonottrack.com standard DO_NOT_TRACK=1 respected by dozens of modern CLI tools.",
+    "tradeoff": "None.",
+    "requiresAdmin": false,
+    "supportsMDM": false,
+    "spec": {
+      "type": "shellEnv",
+      "variable": "DO_NOT_TRACK",
+      "hardenedValue": "1",
+      "acceptedHardenedValues": ["1", "true", "TRUE"],
+      "defaultWhenUnset": "0"
+    }
+  },
+  {
+    "id": "devtools.nextjs.telemetry",
+    "title": "Disable Next.js CLI Telemetry",
+    "category": "devtools",
+    "risk": "safe",
+    "summary": "Exports NEXT_TELEMETRY_DISABLED=1 so Next.js stops sending build and usage telemetry to Vercel.",
+    "tradeoff": "None.",
+    "requiresAdmin": false,
+    "supportsMDM": false,
+    "detectApp": {
+      "binaries": ["node", "npm", "pnpm", "bun"]
+    },
+    "spec": {
+      "type": "shellEnv",
+      "variable": "NEXT_TELEMETRY_DISABLED",
+      "hardenedValue": "1",
+      "acceptedHardenedValues": ["1", "true", "TRUE"],
+      "defaultWhenUnset": "0"
+    }
+  },
+  {
+    "id": "devtools.astro.telemetry",
+    "title": "Disable Astro CLI Telemetry",
+    "category": "devtools",
+    "risk": "safe",
+    "summary": "Exports ASTRO_TELEMETRY_DISABLED=1 to silence anonymous Astro framework telemetry.",
+    "tradeoff": "None.",
+    "requiresAdmin": false,
+    "supportsMDM": false,
+    "detectApp": {
+      "binaries": ["node", "npm", "pnpm", "bun"]
+    },
+    "spec": {
+      "type": "shellEnv",
+      "variable": "ASTRO_TELEMETRY_DISABLED",
+      "hardenedValue": "1",
+      "acceptedHardenedValues": ["1", "true", "TRUE"],
+      "defaultWhenUnset": "0"
+    }
+  },
+  {
+    "id": "devtools.turbo.telemetry",
+    "title": "Disable Turborepo Telemetry",
+    "category": "devtools",
+    "risk": "safe",
+    "summary": "Exports TURBO_TELEMETRY_DISABLED=1 so Turborepo stops transmitting build invocation telemetry.",
+    "tradeoff": "None.",
+    "requiresAdmin": false,
+    "supportsMDM": false,
+    "detectApp": {
+      "binaries": ["node", "npm", "pnpm", "bun"]
+    },
+    "spec": {
+      "type": "shellEnv",
+      "variable": "TURBO_TELEMETRY_DISABLED",
+      "hardenedValue": "1",
+      "acceptedHardenedValues": ["1", "true", "TRUE"],
+      "defaultWhenUnset": "0"
+    }
+  },
+  {
+    "id": "devtools.dotnet.telemetry",
+    "title": "Disable .NET CLI Telemetry",
+    "category": "devtools",
+    "risk": "safe",
+    "summary": "Exports DOTNET_CLI_TELEMETRY_OPTOUT=1 so the .NET SDK stops sending usage telemetry to Microsoft.",
+    "tradeoff": "None.",
+    "requiresAdmin": false,
+    "supportsMDM": false,
+    "detectApp": {
+      "binaries": ["dotnet"]
+    },
+    "spec": {
+      "type": "shellEnv",
+      "variable": "DOTNET_CLI_TELEMETRY_OPTOUT",
+      "hardenedValue": "1",
+      "acceptedHardenedValues": ["1", "true", "TRUE"],
+      "defaultWhenUnset": "0"
+    }
+  }
+]
